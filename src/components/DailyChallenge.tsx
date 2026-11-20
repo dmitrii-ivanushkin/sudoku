@@ -1,33 +1,26 @@
 import { useTheme } from "expo-router";
 import { View, StyleSheet, Text } from "react-native";
 import { Levels } from "@/lib/types";
-import { Check } from "lucide-react-native";
+import { Check, Play } from "lucide-react-native";
 import LevelIcon from "./LevelIcon";
 import { themeColors } from "@/lib/theme";
 import Calendar from "./Calendar";
 import MenuButton from "./MenuButton";
 import { isDayCompleted } from "@/lib/utils/calendar";
 import { format } from "date-fns";
+import Card from "./Card";
 
 export default function DailyChallenge() {
-  const { colors, dark } = useTheme();
+  const { colors } = useTheme();
 
   const today = new Date();
   const isCompleted = isDayCompleted(Number(format(today, "dd")));
-  const level = Levels.EXPERT; // TODO
+  const level = Levels.EXTREME; // TODO
 
   return (
-    <View
-      style={[
-        styles.container,
-        {
-          backgroundColor: colors.card,
-          borderColor: colors.border,
-          boxShadow: `0px 2px 20px ${
-            dark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.1)"
-          }`,
-        },
-      ]}
+    <Card
+      width={256}
+      height={312}
     >
       <View style={styles.header}>
         <Text style={[styles.title, { color: colors.text }]}>
@@ -46,28 +39,20 @@ export default function DailyChallenge() {
           </>
         ) : (
           <MenuButton
+            icon={Play}
             width="100%"
-            onPress={() => {}}
+            onPress={() => { }}
             variant="ghost"
             text="Start challenge"
             size="small"
           />
         )}
       </View>
-    </View>
+    </Card>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    height: 312,
-    width: 256,
-    flexDirection: "column",
-    justifyContent: "space-between",
-    borderRadius: 20,
-    padding: 24,
-    borderWidth: StyleSheet.hairlineWidth,
-  },
   header: {
     height: 32,
     flexDirection: "row",
@@ -87,11 +72,11 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 18,
-    fontWeight: "bold",
+    fontWeight: "semibold",
   },
   completeText: {
     fontSize: 12,
-    fontWeight: "bold",
+    fontWeight: "semibold",
     color: themeColors.common.green,
   },
 });

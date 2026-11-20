@@ -1,6 +1,8 @@
 import { useTheme } from "expo-router";
-import { View, StyleSheet, Text } from "react-native";
+import { View, StyleSheet } from "react-native";
 import Streak from "./Streak";
+import { Settings } from "lucide-react-native";
+import { themeColors } from "@/lib/theme";
 
 export default function Header() {
   const { colors, dark } = useTheme();
@@ -12,17 +14,16 @@ export default function Header() {
         {
           backgroundColor: colors.card,
           borderColor: colors.border,
-          boxShadow: `0px 2px 20px ${
-            dark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.1)"
-          }`,
+          boxShadow: `0px 2px 20px ${dark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.1)"
+            }`,
         },
       ]}
     >
       <View>
-        <Text style={[styles.logo, { color: colors.text }]}>Sudoku</Text>
+        <Streak />
       </View>
       <View>
-        <Streak />
+        <Settings color={dark ? themeColors.dark.secondaryText : themeColors.light.secondaryText} />
       </View>
     </View>
   );

@@ -28,7 +28,7 @@ export default function LevelIcon({ level }: LevelIconProps) {
       block2 = themeColors.common.yellow;
       block3 = themeColors.common.yellow;
       break;
-    case Levels.EXPERT:
+    case Levels.EXTREME:
       block1 = themeColors.common.orange;
       block2 = themeColors.common.orange;
       block3 = themeColors.common.orange;
@@ -50,7 +50,6 @@ export default function LevelIcon({ level }: LevelIconProps) {
 
 const styles = StyleSheet.create({
   container: {
-    display: "flex",
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",

@@ -10,7 +10,7 @@ export default function Streak() {
 
   return (
     <View style={styles.container}>
-      <Flame color={themeColors.common.orange} />
+      <Flame color={themeColors.common.red} fill={themeColors.common.orange} />
       <Text style={[styles.count, { color: colors.text }]}>{streakCount}</Text>
     </View>
   );

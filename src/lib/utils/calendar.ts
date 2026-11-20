@@ -2,7 +2,7 @@ import { format, isBefore } from "date-fns";
 
 export const isDayCompleted = (day: number) => {
   // TODO
-  if (day % 2 == 0) return true;
+  if (day % 2 == 1) return true;
   return false;
 };
 

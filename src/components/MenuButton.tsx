@@ -1,7 +1,9 @@
-import { useTheme } from "expo-router";
+import { themeColors } from "@/lib/theme";
+import { type LucideIcon } from "lucide-react-native";
 import { Pressable, StyleSheet, Text } from "react-native";
 
 interface MenuButtonProps {
+  icon?: LucideIcon
   onPress: () => void;
   variant?: "primary" | "secondary" | "ghost";
   size?: "big" | "small";
@@ -10,14 +12,13 @@ interface MenuButtonProps {
 }
 
 export default function MenuButton({
+  icon: Icon,
   onPress,
   variant = "primary",
   size = "big",
   width,
   text,
 }: MenuButtonProps) {
-  const { colors } = useTheme();
-
   return (
     <Pressable
       onPress={onPress}
@@ -25,17 +26,24 @@ export default function MenuButton({
         styles.buttonContainer,
         {
           backgroundColor:
-            variant === "primary" ? colors.primary : "transparent",
-          borderColor: variant === "ghost" ? "transparent" : colors.primary,
+            variant === "primary" ? themeColors.common.primary : "transparent",
+          borderColor: variant === "ghost" ? "transparent" : themeColors.common.primary,
           width: width,
         },
       ]}
     >
+      {Icon &&
+        <Icon
+          style={styles.icon}
+          size={size === "big" ? 20 : 16}
+          color={variant === "primary" ? "white" : themeColors.common.primary}
+        />
+      }
       <Text
         style={[
           styles.buttonText,
           {
-            color: variant === "primary" ? "white" : colors.primary,
+            color: variant === "primary" ? "white" : themeColors.common.primary,
             fontSize: size === "big" ? 16 : 12,
           },
         ]}
@@ -55,8 +63,12 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: 50,
     borderWidth: 1,
+    gap: 4
+  },
+  icon: {
+    paddingBottom: 1,
   },
   buttonText: {
-    fontWeight: "bold",
+    fontWeight: "semibold",
   },
 });
