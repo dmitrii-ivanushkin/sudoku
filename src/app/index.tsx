@@ -1,7 +1,7 @@
 import { View, Text, StyleSheet } from "react-native";
 import DailyChallenge from "@/components/DailyChallenge";
 import MenuButton from "@/components/MenuButton";
-import { Levels, Titles } from "@/lib/types";
+import { Titles } from "@/lib/types";
 import { useRouter, useTheme } from "expo-router";
 import { Plus } from "lucide-react-native";
 import ExperienceIndicator from "@/components/ExperienceIndicator";
@@ -10,19 +10,18 @@ import { getMaxXp } from "@/lib/utils/experience";
 import { useState } from "react";
 import NewGameBottomsheet from "@/components/NewGameBottomsheet";
 
-const CONTENT_WIDTH = 296
+const CONTENT_WIDTH = 296;
 
 export default function IndexScreen() {
   const router = useRouter();
-  const { colors, dark } = useTheme()
+  const { colors, dark } = useTheme();
   const [isPresented, setIsPresented] = useState(false);
-  const [level, setLevel] = useState(Levels.EASY) // TODO
 
   const inProgressLevelId = 1; // TODO
   const hasUnfinishedGame = true; // TODO
-  const title = Titles.NOVICE // TODO
+  const title = Titles.NOVICE; // TODO
   const userXp = 100; // TODO
-  const maxXp = getMaxXp(title)
+  const maxXp = getMaxXp(title);
 
   return (
     <>
@@ -30,9 +29,24 @@ export default function IndexScreen() {
         <View style={styles.hero}>
           <View style={styles.titleContainer}>
             <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
-            <Text style={[styles.xp, { color: dark ? themeColors.dark.secondaryText : themeColors.light.secondaryText }]}>{userXp} / {maxXp} XP</Text>
+            <Text
+              style={[
+                styles.xp,
+                {
+                  color: dark
+                    ? themeColors.dark.secondaryText
+                    : themeColors.light.secondaryText,
+                },
+              ]}
+            >
+              {userXp} / {maxXp} XP
+            </Text>
           </View>
-          <ExperienceIndicator width={CONTENT_WIDTH} userXp={userXp} maxXp={maxXp} />
+          <ExperienceIndicator
+            width={CONTENT_WIDTH}
+            userXp={userXp}
+            maxXp={maxXp}
+          />
         </View>
         <DailyChallenge width={CONTENT_WIDTH} />
         <View style={styles.control}>
@@ -43,14 +57,16 @@ export default function IndexScreen() {
               text="Continue"
             />
           )}
-          <MenuButton icon={Plus} onPress={() => setIsPresented(true)} text="New Game" />
+          <MenuButton
+            icon={Plus}
+            onPress={() => setIsPresented(true)}
+            text="New Game"
+          />
         </View>
       </View>
       <NewGameBottomsheet
         isPresented={isPresented}
         setIsPresented={setIsPresented}
-        level={level}
-        setLevel={setLevel}
       />
     </>
   );
@@ -73,13 +89,13 @@ const styles = StyleSheet.create({
   titleContainer: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-between"
+    justifyContent: "space-between",
   },
   xp: {
-    fontWeight: "bold"
+    fontWeight: "bold",
   },
   title: {
     fontSize: 32,
-    fontWeight: "bold"
-  }
+    fontWeight: "bold",
+  },
 });

@@ -3,12 +3,12 @@ import { ReactNode } from "react";
 import { StyleSheet, View, ViewStyle } from "react-native";
 
 interface CardProps {
-  style?: Partial<ViewStyle>,
-  children: ReactNode
+  style?: Partial<ViewStyle>;
+  children: ReactNode;
 }
 
 export default function Card({ style, children }: CardProps) {
-  const { colors, dark } = useTheme()
+  const { colors, dark } = useTheme();
 
   return (
     <View
@@ -17,15 +17,16 @@ export default function Card({ style, children }: CardProps) {
         {
           backgroundColor: colors.card,
           borderColor: colors.border,
-          boxShadow: `0px 2px 20px ${dark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.1)"
-            }`,
+          boxShadow: `0px 2px 20px ${
+            dark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.1)"
+          }`,
         },
         style,
       ]}
     >
       {children}
     </View>
-  )
+  );
 }
 
 const styles = StyleSheet.create({
@@ -36,4 +37,4 @@ const styles = StyleSheet.create({
     padding: 24,
     borderWidth: StyleSheet.hairlineWidth,
   },
-})
+});

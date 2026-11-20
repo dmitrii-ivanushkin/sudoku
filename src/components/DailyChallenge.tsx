@@ -11,11 +11,11 @@ import { format } from "date-fns";
 import Card from "./Card";
 
 interface DailyChallengeProps {
-  width: number
+  width: number;
 }
 
 export default function DailyChallenge({ width }: DailyChallengeProps) {
-  const router = useRouter()
+  const router = useRouter();
   const { colors } = useTheme();
 
   const today = new Date();

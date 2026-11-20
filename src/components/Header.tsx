@@ -5,11 +5,11 @@ import { ArrowLeft, Settings } from "lucide-react-native";
 import { themeColors } from "@/lib/theme";
 
 interface BackHeaderProps {
-  title: string
+  title: string;
 }
 
 export default function Header() {
-  const router = useRouter()
+  const router = useRouter();
   const { colors, dark } = useTheme();
 
   return (
@@ -20,8 +20,9 @@ export default function Header() {
           justifyContent: "space-between",
           backgroundColor: colors.card,
           borderColor: colors.border,
-          boxShadow: `0px 2px 20px ${dark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.1)"
-            }`,
+          boxShadow: `0px 2px 20px ${
+            dark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.1)"
+          }`,
         },
       ]}
     >
@@ -29,14 +30,20 @@ export default function Header() {
         <Streak />
       </View>
       <Pressable hitSlop={12} onPress={() => router.push("/settings")}>
-        <Settings color={dark ? themeColors.dark.secondaryText : themeColors.light.secondaryText} />
+        <Settings
+          color={
+            dark
+              ? themeColors.dark.secondaryText
+              : themeColors.light.secondaryText
+          }
+        />
       </Pressable>
     </View>
   );
 }
 
 export function BackHeader({ title }: BackHeaderProps) {
-  const router = useRouter()
+  const router = useRouter();
   const { colors, dark } = useTheme();
 
   return (
@@ -46,13 +53,20 @@ export function BackHeader({ title }: BackHeaderProps) {
         {
           backgroundColor: colors.card,
           borderColor: colors.border,
-          boxShadow: `0px 2px 20px ${dark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.1)"
-            }`,
+          boxShadow: `0px 2px 20px ${
+            dark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.1)"
+          }`,
         },
       ]}
     >
       <Pressable hitSlop={12} onPress={() => router.back()}>
-        <ArrowLeft color={dark ? themeColors.dark.secondaryText : themeColors.light.secondaryText} />
+        <ArrowLeft
+          color={
+            dark
+              ? themeColors.dark.secondaryText
+              : themeColors.light.secondaryText
+          }
+        />
       </Pressable>
       <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
     </View>
@@ -66,10 +80,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     paddingVertical: 20,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    gap: 18
+    gap: 18,
   },
   title: {
     fontSize: 18,
-    fontWeight: "bold"
-  }
+    fontWeight: "bold",
+  },
 });

@@ -3,7 +3,7 @@ import { type LucideIcon } from "lucide-react-native";
 import { Pressable, StyleSheet, Text } from "react-native";
 
 interface MenuButtonProps {
-  icon?: LucideIcon
+  icon?: LucideIcon;
   onPress: () => void;
   variant?: "primary" | "secondary" | "ghost";
   size?: "big" | "small";
@@ -27,18 +27,19 @@ export default function MenuButton({
         {
           backgroundColor:
             variant === "primary" ? themeColors.common.primary : "transparent",
-          borderColor: variant === "ghost" ? "transparent" : themeColors.common.primary,
+          borderColor:
+            variant === "ghost" ? "transparent" : themeColors.common.primary,
           width: width,
         },
       ]}
     >
-      {Icon &&
+      {Icon && (
         <Icon
           style={styles.icon}
           size={size === "big" ? 20 : 16}
           color={variant === "primary" ? "white" : themeColors.common.primary}
         />
-      }
+      )}
       <Text
         style={[
           styles.buttonText,
@@ -63,7 +64,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: 50,
     borderWidth: 1,
-    gap: 4
+    gap: 4,
   },
   icon: {
     paddingBottom: 1,

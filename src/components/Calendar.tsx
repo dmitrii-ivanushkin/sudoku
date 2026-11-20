@@ -1,6 +1,6 @@
 import { useTheme } from "expo-router";
 import { StyleSheet, View, Text } from "react-native";
-import { format, eachDayOfInterval, addDays, isBefore } from "date-fns";
+import { format, eachDayOfInterval, addDays } from "date-fns";
 import { themeColors } from "@/lib/theme";
 import {
   isDayBeforeToday,

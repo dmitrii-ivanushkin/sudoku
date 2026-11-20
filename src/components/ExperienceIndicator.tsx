@@ -3,23 +3,37 @@ import { useTheme } from "expo-router";
 import { StyleSheet, View } from "react-native";
 
 interface ExperienceIndicatorProps {
-  width: number
-  userXp: number
-  maxXp: number
+  width: number;
+  userXp: number;
+  maxXp: number;
 }
 
-export default function ExperienceIndicator({ width, userXp, maxXp }: ExperienceIndicatorProps) {
-  const { colors } = useTheme()
+export default function ExperienceIndicator({
+  width,
+  userXp,
+  maxXp,
+}: ExperienceIndicatorProps) {
+  const { colors } = useTheme();
 
-  const leftWidth = Math.floor(userXp / maxXp * width)
-  const rightWidth = width - leftWidth
+  const leftWidth = Math.floor((userXp / maxXp) * width);
+  const rightWidth = width - leftWidth;
 
   return (
     <View style={[styles.container, { width }]}>
-      <View style={[styles.indicator, { width: leftWidth, backgroundColor: themeColors.common.primary }]} />
-      <View style={[styles.indicator, { width: rightWidth, backgroundColor: colors.border }]} />
+      <View
+        style={[
+          styles.indicator,
+          { width: leftWidth, backgroundColor: themeColors.common.primary },
+        ]}
+      />
+      <View
+        style={[
+          styles.indicator,
+          { width: rightWidth, backgroundColor: colors.border },
+        ]}
+      />
     </View>
-  )
+  );
 }
 
 const styles = StyleSheet.create({
@@ -33,4 +47,4 @@ const styles = StyleSheet.create({
     height: 6,
     borderRadius: 50,
   },
-})
+});

@@ -6,30 +6,43 @@ import { themeColors } from "@/lib/theme";
 import { ThemeOption } from "@/lib/types";
 import { useTheme } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
-import Constants from 'expo-constants';
+import Constants from "expo-constants";
 
-const CONTENT_WIDTH = 296
+const CONTENT_WIDTH = 296;
 
 const THEME_OPTIONS = {
   system: "System",
   light: "Light",
-  dark: "Dark"
-} satisfies Record<ThemeOption, string>
+  dark: "Dark",
+} satisfies Record<ThemeOption, string>;
 
 export default function SettingsScreen() {
-  const { colors, dark } = useTheme()
-  const theme = useThemeStore((state) => state.theme)
-  const setTheme = useThemeStore((state) => state.setTheme)
+  const { colors, dark } = useTheme();
+  const theme = useThemeStore((state) => state.theme);
+  const setTheme = useThemeStore((state) => state.setTheme);
 
-  const version = Constants.expoConfig?.version ?? "?.?.?" // TODO
+  const version = Constants.expoConfig?.version ?? "?.?.?"; // TODO
 
   return (
     <View style={styles.container}>
       <Card style={styles.card}>
         <View style={styles.row}>
           <View style={styles.col}>
-            <Text style={[styles.rowTitle, { color: colors.text }]}>App theme</Text>
-            <Text style={[styles.rowDesc, { color: dark ? themeColors.dark.secondaryText : themeColors.light.secondaryText }]}>Choose color mode</Text>
+            <Text style={[styles.rowTitle, { color: colors.text }]}>
+              App theme
+            </Text>
+            <Text
+              style={[
+                styles.rowDesc,
+                {
+                  color: dark
+                    ? themeColors.dark.secondaryText
+                    : themeColors.light.secondaryText,
+                },
+              ]}
+            >
+              Choose color mode
+            </Text>
           </View>
           <Picker<ThemeOption>
             options={THEME_OPTIONS}
@@ -40,19 +53,52 @@ export default function SettingsScreen() {
         <Divider />
         <View style={styles.row}>
           <View style={styles.col}>
-            <Text style={[styles.rowTitle, { color: colors.text }]}>About app</Text>
-            <Text style={[styles.rowDesc, { color: dark ? themeColors.dark.secondaryText : themeColors.light.secondaryText }]}>Build version</Text>
+            <Text style={[styles.rowTitle, { color: colors.text }]}>
+              About app
+            </Text>
+            <Text
+              style={[
+                styles.rowDesc,
+                {
+                  color: dark
+                    ? themeColors.dark.secondaryText
+                    : themeColors.light.secondaryText,
+                },
+              ]}
+            >
+              Build version
+            </Text>
           </View>
           <View style={styles.col}>
-            <Text style={[styles.rowValue, { color: dark ? themeColors.dark.secondaryText : themeColors.light.secondaryText }]}>v{version}</Text>
+            <Text
+              style={[
+                styles.rowValue,
+                {
+                  color: dark
+                    ? themeColors.dark.secondaryText
+                    : themeColors.light.secondaryText,
+                },
+              ]}
+            >
+              v{version}
+            </Text>
           </View>
         </View>
       </Card>
-      <Text style={[styles.footnote, { color: dark ? themeColors.dark.secondaryText : themeColors.light.secondaryText }]}>
+      <Text
+        style={[
+          styles.footnote,
+          {
+            color: dark
+              ? themeColors.dark.secondaryText
+              : themeColors.light.secondaryText,
+          },
+        ]}
+      >
         Sudoku: open-source project by Dmitrii Ivanushkin
       </Text>
     </View>
-  )
+  );
 }
 
 const styles = StyleSheet.create({
@@ -71,12 +117,12 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     paddingHorizontal: 24,
     alignItems: "center",
-    justifyContent: "space-between"
+    justifyContent: "space-between",
   },
   col: {
     height: 48,
     justifyContent: "center",
-    gap: 4
+    gap: 4,
   },
   footnote: {
     textAlign: "center",
@@ -91,5 +137,5 @@ const styles = StyleSheet.create({
   rowValue: {
     fontSize: 16,
     marginRight: 4,
-  }
-})
+  },
+});

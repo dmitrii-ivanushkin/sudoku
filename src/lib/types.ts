@@ -12,4 +12,4 @@ export enum Titles {
   VETERAN = "Veteran",
 }
 
-export type ThemeOption = "system" | "light" | "dark"
+export type ThemeOption = "system" | "light" | "dark";

@@ -1,15 +1,15 @@
-import { Levels } from "../types"
+import { Levels } from "../types";
 
 export const generateRandomIdByLevel = (level: Levels) => {
   // TODO
   switch (level) {
     case Levels.EASY:
-      return 1
+      return 1;
     case Levels.MEDIUM:
-      return 2
+      return 2;
     case Levels.HARD:
-      return 3
+      return 3;
     case Levels.EXTREME:
-      return 4
+      return 4;
   }
-}
+};
