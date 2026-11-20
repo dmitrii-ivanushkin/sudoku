@@ -92,10 +92,9 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
   },
   item: {
-    width: 19,
+    width: 24,
     margin: 5,
     alignItems: "center",
-    gap: 1,
   },
   completedMarker: {
     width: 3,
@@ -105,6 +104,7 @@ const styles = StyleSheet.create({
   day: {
     fontSize: 12,
     borderRadius: 50,
-    padding: 2,
+    paddingVertical: 1.5,
+    paddingHorizontal: 2.5,
   },
 });

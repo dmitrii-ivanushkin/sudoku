@@ -1,4 +1,4 @@
-import { useTheme } from "expo-router";
+import { useRouter, useTheme } from "expo-router";
 import { View, StyleSheet, Text } from "react-native";
 import { Levels } from "@/lib/types";
 import { Check, Play } from "lucide-react-native";
@@ -10,18 +10,21 @@ import { isDayCompleted } from "@/lib/utils/calendar";
 import { format } from "date-fns";
 import Card from "./Card";
 
-export default function DailyChallenge() {
+interface DailyChallengeProps {
+  width: number
+}
+
+export default function DailyChallenge({ width }: DailyChallengeProps) {
+  const router = useRouter()
   const { colors } = useTheme();
 
   const today = new Date();
   const isCompleted = isDayCompleted(Number(format(today, "dd")));
   const level = Levels.EXTREME; // TODO
+  const dailyChallengeId = 1; // TODO
 
   return (
-    <Card
-      width={256}
-      height={312}
-    >
+    <Card>
       <View style={styles.header}>
         <Text style={[styles.title, { color: colors.text }]}>
           Daily challenge
@@ -41,7 +44,7 @@ export default function DailyChallenge() {
           <MenuButton
             icon={Play}
             width="100%"
-            onPress={() => { }}
+            onPress={() => router.push(`/challenge/${dailyChallengeId}`)}
             variant="ghost"
             text="Start challenge"
             size="small"
@@ -54,17 +57,19 @@ export default function DailyChallenge() {
 
 const styles = StyleSheet.create({
   header: {
-    height: 32,
+    height: 48,
+    marginHorizontal: 10,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
   },
   body: {
-    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
     justifyContent: "center",
   },
   footer: {
-    height: 32,
+    height: 48,
     flexDirection: "row",
     alignItems: "center",
     gap: 4,

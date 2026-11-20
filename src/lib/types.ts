@@ -11,3 +11,5 @@ export enum Titles {
   SCHOLAR = "Scholar",
   VETERAN = "Veteran",
 }
+
+export type ThemeOption = "system" | "light" | "dark"

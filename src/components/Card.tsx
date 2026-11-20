@@ -1,14 +1,13 @@
 import { useTheme } from "expo-router";
 import { ReactNode } from "react";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, View, ViewStyle } from "react-native";
 
 interface CardProps {
-  width: number,
-  height: number,
+  style?: Partial<ViewStyle>,
   children: ReactNode
 }
 
-export default function Card({ width, height, children }: CardProps) {
+export default function Card({ style, children }: CardProps) {
   const { colors, dark } = useTheme()
 
   return (
@@ -16,13 +15,12 @@ export default function Card({ width, height, children }: CardProps) {
       style={[
         styles.container,
         {
-          width,
-          height,
           backgroundColor: colors.card,
           borderColor: colors.border,
           boxShadow: `0px 2px 20px ${dark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.1)"
             }`,
         },
+        style,
       ]}
     >
       {children}
