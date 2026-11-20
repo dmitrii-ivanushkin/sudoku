@@ -1,7 +1,7 @@
 import { View, Text, StyleSheet } from "react-native";
 import DailyChallenge from "@/components/DailyChallenge";
 import MenuButton from "@/components/MenuButton";
-import { Titles } from "@/lib/types";
+import { Levels, Titles } from "@/lib/types";
 import { useRouter, useTheme } from "expo-router";
 import { Plus } from "lucide-react-native";
 import ExperienceIndicator from "@/components/ExperienceIndicator";
@@ -16,11 +16,12 @@ export default function IndexScreen() {
   const router = useRouter();
   const { colors, dark } = useTheme()
   const [isPresented, setIsPresented] = useState(false);
+  const [level, setLevel] = useState(Levels.EASY) // TODO
 
   const inProgressLevelId = 1; // TODO
   const hasUnfinishedGame = true; // TODO
   const title = Titles.NOVICE // TODO
-  const userXp = 10; // TODO
+  const userXp = 100; // TODO
   const maxXp = getMaxXp(title)
 
   return (
@@ -45,7 +46,12 @@ export default function IndexScreen() {
           <MenuButton icon={Plus} onPress={() => setIsPresented(true)} text="New Game" />
         </View>
       </View>
-      <NewGameBottomsheet isPresented={isPresented} setIsPresented={setIsPresented} />
+      <NewGameBottomsheet
+        isPresented={isPresented}
+        setIsPresented={setIsPresented}
+        level={level}
+        setLevel={setLevel}
+      />
     </>
   );
 }

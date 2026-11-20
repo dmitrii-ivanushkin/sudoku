@@ -34,8 +34,6 @@ export default function LevelIcon({ level }: LevelIconProps) {
       block3 = themeColors.common.orange;
       block4 = themeColors.common.orange;
       break;
-    default:
-      break;
   }
 
   return (

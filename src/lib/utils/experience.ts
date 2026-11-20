@@ -10,7 +10,5 @@ export const getMaxXp = (title: Titles) => {
       return 25_000
     case Titles.VETERAN:
       return 100_000
-    default:
-      return 0
   }
 }
