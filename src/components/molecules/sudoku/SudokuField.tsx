@@ -1,12 +1,21 @@
 import { useStoredTheme } from "@/lib/theme";
-import { Dimensions, StyleSheet, View } from "react-native";
+import { FieldCoordinates } from "@/lib/types";
+import { Dimensions, Pressable, StyleSheet, View } from "react-native";
 
 const windowMargin = 12;
 const containerWidth = Dimensions.get("window").width - windowMargin * 2;
 const squareWidth = containerWidth / 3;
 const numberWidth = squareWidth / 3;
 
-export default function SudokuField() {
+interface SudokuFieldProps {
+  activeField: FieldCoordinates;
+  onFieldClick: (coordinates: FieldCoordinates) => void;
+}
+
+export default function SudokuField({
+  activeField,
+  onFieldClick,
+}: SudokuFieldProps) {
   const { colors, dark } = useStoredTheme();
 
   return (
@@ -32,17 +41,24 @@ export default function SudokuField() {
             },
           ]}
         >
-          {Array.from({ length: 9 }).map((_, i) => (
-            <View
-              key={i}
+          {Array.from({ length: 9 }).map((_, n) => (
+            <Pressable
+              key={n}
+              onPress={() => onFieldClick({ square: i + 1, num: n + 1 })}
               style={[
                 styles.number,
                 {
-                  backgroundColor: colors.card,
-                  outlineColor: colors.border,
+                  backgroundColor:
+                    activeField.square === i + 1 && activeField.num === n + 1
+                      ? colors.border
+                      : colors.card,
+                  outlineColor:
+                    activeField.square === i + 1 && activeField.num === n + 1
+                      ? colors.primary
+                      : colors.border,
                 },
               ]}
-            ></View>
+            />
           ))}
         </View>
       ))}

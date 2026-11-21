@@ -13,3 +13,5 @@ export enum Titles {
 }
 
 export type ThemeOption = "system" | "light" | "dark";
+
+export type FieldCoordinates = { square: number | null; num: number | null };
