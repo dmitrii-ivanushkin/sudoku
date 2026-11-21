@@ -1,22 +1,18 @@
-import { useRouter, useTheme } from "expo-router";
+import { useRouter } from "expo-router";
 import { View, StyleSheet, Text } from "react-native";
 import { Levels } from "@/lib/types";
 import { Check, Play } from "lucide-react-native";
-import LevelIcon from "./LevelIcon";
-import { themeColors } from "@/lib/theme";
-import Calendar from "./Calendar";
-import MenuButton from "./MenuButton";
+import LevelIcon from "@/components/molecules/LevelIcon";
+import Calendar from "../molecules/Calendar";
+import MenuButton from "@/components/atoms/MenuButton";
 import { isDayCompleted } from "@/lib/utils/calendar";
 import { format } from "date-fns";
-import Card from "./Card";
+import Card from "@/components/atoms/Card";
+import { useStoredTheme } from "@/lib/theme";
 
-interface DailyChallengeProps {
-  width: number;
-}
-
-export default function DailyChallenge({ width }: DailyChallengeProps) {
+export default function DailyChallenge() {
   const router = useRouter();
-  const { colors } = useTheme();
+  const { colors } = useStoredTheme();
 
   const today = new Date();
   const isCompleted = isDayCompleted(Number(format(today, "dd")));
@@ -37,8 +33,10 @@ export default function DailyChallenge({ width }: DailyChallengeProps) {
       <View style={styles.footer}>
         {isCompleted ? (
           <>
-            <Check size={16} color={themeColors.common.green} />
-            <Text style={styles.completeText}>Completed</Text>
+            <Check size={16} color={colors.success} />
+            <Text style={[styles.completeText, { color: colors.success }]}>
+              Completed
+            </Text>
           </>
         ) : (
           <MenuButton
@@ -82,6 +80,5 @@ const styles = StyleSheet.create({
   completeText: {
     fontSize: 12,
     fontWeight: "semibold",
-    color: themeColors.common.green,
   },
 });

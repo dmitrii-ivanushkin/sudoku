@@ -1,8 +1,8 @@
-import { useTheme } from "expo-router";
+import { useStoredTheme } from "@/lib/theme";
 import { StyleSheet, View } from "react-native";
 
 export default function Divider() {
-  const { colors } = useTheme();
+  const { colors } = useStoredTheme();
 
   return <View style={[styles.divider, { backgroundColor: colors.border }]} />;
 }
@@ -10,6 +10,6 @@ export default function Divider() {
 const styles = StyleSheet.create({
   divider: {
     width: "100%",
-    height: 1,
+    height: StyleSheet.hairlineWidth,
   },
 });

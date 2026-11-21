@@ -1,4 +1,4 @@
-import { useTheme } from "expo-router";
+import { useStoredTheme } from "@/lib/theme";
 import { ReactNode } from "react";
 import { StyleSheet, View, ViewStyle } from "react-native";
 
@@ -8,7 +8,7 @@ interface CardProps {
 }
 
 export default function Card({ style, children }: CardProps) {
-  const { colors, dark } = useTheme();
+  const { colors, dark } = useStoredTheme();
 
   return (
     <View

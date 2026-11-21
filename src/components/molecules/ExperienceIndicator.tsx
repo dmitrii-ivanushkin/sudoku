@@ -1,5 +1,4 @@
-import { themeColors } from "@/lib/theme";
-import { useTheme } from "expo-router";
+import { useStoredTheme } from "@/lib/theme";
 import { StyleSheet, View } from "react-native";
 
 interface ExperienceIndicatorProps {
@@ -13,7 +12,7 @@ export default function ExperienceIndicator({
   userXp,
   maxXp,
 }: ExperienceIndicatorProps) {
-  const { colors } = useTheme();
+  const { colors } = useStoredTheme();
 
   const leftWidth = Math.floor((userXp / maxXp) * width);
   const rightWidth = width - leftWidth;
@@ -23,7 +22,7 @@ export default function ExperienceIndicator({
       <View
         style={[
           styles.indicator,
-          { width: leftWidth, backgroundColor: themeColors.common.primary },
+          { width: leftWidth, backgroundColor: colors.primary },
         ]}
       />
       <View

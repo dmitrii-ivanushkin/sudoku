@@ -1,4 +1,4 @@
-import { themeColors } from "@/lib/theme";
+import { useStoredTheme } from "@/lib/theme";
 import { type LucideIcon } from "lucide-react-native";
 import { Pressable, StyleSheet, Text } from "react-native";
 
@@ -19,6 +19,8 @@ export default function MenuButton({
   width,
   text,
 }: MenuButtonProps) {
+  const { colors } = useStoredTheme();
+
   return (
     <Pressable
       onPress={onPress}
@@ -26,9 +28,8 @@ export default function MenuButton({
         styles.buttonContainer,
         {
           backgroundColor:
-            variant === "primary" ? themeColors.common.primary : "transparent",
-          borderColor:
-            variant === "ghost" ? "transparent" : themeColors.common.primary,
+            variant === "primary" ? colors.primary : "transparent",
+          borderColor: variant === "ghost" ? "transparent" : colors.primary,
           width: width,
         },
       ]}
@@ -37,14 +38,14 @@ export default function MenuButton({
         <Icon
           style={styles.icon}
           size={size === "big" ? 20 : 16}
-          color={variant === "primary" ? "white" : themeColors.common.primary}
+          color={variant === "primary" ? "white" : colors.primary}
         />
       )}
       <Text
         style={[
           styles.buttonText,
           {
-            color: variant === "primary" ? "white" : themeColors.common.primary,
+            color: variant === "primary" ? "white" : colors.primary,
             fontSize: size === "big" ? 16 : 12,
           },
         ]}

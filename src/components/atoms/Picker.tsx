@@ -1,4 +1,4 @@
-import { themeColors } from "@/lib/theme";
+import { useStoredTheme } from "@/lib/theme";
 import { Host } from "@expo/ui";
 import {
   DropdownMenuItem,
@@ -8,7 +8,6 @@ import {
   useNativeState,
 } from "@expo/ui/jetpack-compose";
 import { height, menuAnchor } from "@expo/ui/jetpack-compose/modifiers";
-import { useTheme } from "expo-router";
 import { ChevronDown } from "lucide-react-native";
 import { useCallback, useState } from "react";
 import { Text } from "react-native";
@@ -24,7 +23,7 @@ export default function Picker<T extends string>({
   value,
   setValue,
 }: PickerProps<T>) {
-  const { colors, dark } = useTheme();
+  const { colors, dark } = useStoredTheme();
   const [expanded, setExpanded] = useState(false);
 
   const selectedLabel = useNativeState(options[value]);
@@ -41,7 +40,7 @@ export default function Picker<T extends string>({
     <Host
       matchContents={{ vertical: true }}
       style={{ width: 112 }}
-      seedColor={themeColors.common.primary}
+      seedColor={colors.primary}
     >
       <ExposedDropdownMenuBox
         expanded={expanded}

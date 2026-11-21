@@ -1,12 +1,11 @@
-import Card from "@/components/Card";
-import Divider from "@/components/Divider";
-import Picker from "@/components/Picker";
+import Card from "@/components/atoms/Card";
+import Divider from "@/components/atoms/Divider";
+import Picker from "@/components/atoms/Picker";
 import useThemeStore from "@/lib/store/useThemeStore";
-import { themeColors } from "@/lib/theme";
 import { ThemeOption } from "@/lib/types";
-import { useTheme } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 import Constants from "expo-constants";
+import { useStoredTheme } from "@/lib/theme";
 
 const CONTENT_WIDTH = 296;
 
@@ -17,7 +16,7 @@ const THEME_OPTIONS = {
 } satisfies Record<ThemeOption, string>;
 
 export default function SettingsScreen() {
-  const { colors, dark } = useTheme();
+  const { colors } = useStoredTheme();
   const theme = useThemeStore((state) => state.theme);
   const setTheme = useThemeStore((state) => state.setTheme);
 
@@ -35,9 +34,7 @@ export default function SettingsScreen() {
               style={[
                 styles.rowDesc,
                 {
-                  color: dark
-                    ? themeColors.dark.secondaryText
-                    : themeColors.light.secondaryText,
+                  color: colors.textSecondary,
                 },
               ]}
             >
@@ -60,9 +57,7 @@ export default function SettingsScreen() {
               style={[
                 styles.rowDesc,
                 {
-                  color: dark
-                    ? themeColors.dark.secondaryText
-                    : themeColors.light.secondaryText,
+                  color: colors.textSecondary,
                 },
               ]}
             >
@@ -74,9 +69,7 @@ export default function SettingsScreen() {
               style={[
                 styles.rowValue,
                 {
-                  color: dark
-                    ? themeColors.dark.secondaryText
-                    : themeColors.light.secondaryText,
+                  color: colors.textSecondary,
                 },
               ]}
             >
@@ -89,9 +82,7 @@ export default function SettingsScreen() {
         style={[
           styles.footnote,
           {
-            color: dark
-              ? themeColors.dark.secondaryText
-              : themeColors.light.secondaryText,
+            color: colors.textSecondary,
           },
         ]}
       >

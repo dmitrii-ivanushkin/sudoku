@@ -1,14 +1,13 @@
-import { useTheme } from "expo-router";
 import { View, StyleSheet } from "react-native";
 import { Levels } from "@/lib/types";
-import { themeColors } from "@/lib/theme";
+import { useStoredTheme } from "@/lib/theme";
 
 interface LevelIconProps {
   level: Levels;
 }
 
 export default function LevelIcon({ level }: LevelIconProps) {
-  const { colors } = useTheme();
+  const { colors } = useStoredTheme();
 
   let block1 = colors.border;
   let block2 = colors.border;
@@ -17,22 +16,22 @@ export default function LevelIcon({ level }: LevelIconProps) {
 
   switch (level) {
     case Levels.EASY:
-      block1 = themeColors.common.blue;
+      block1 = colors.info;
       break;
     case Levels.MEDIUM:
-      block1 = themeColors.common.green;
-      block2 = themeColors.common.green;
+      block1 = colors.success;
+      block2 = colors.success;
       break;
     case Levels.HARD:
-      block1 = themeColors.common.yellow;
-      block2 = themeColors.common.yellow;
-      block3 = themeColors.common.yellow;
+      block1 = colors.warning;
+      block2 = colors.warning;
+      block3 = colors.warning;
       break;
     case Levels.EXTREME:
-      block1 = themeColors.common.orange;
-      block2 = themeColors.common.orange;
-      block3 = themeColors.common.orange;
-      block4 = themeColors.common.orange;
+      block1 = colors.error;
+      block2 = colors.error;
+      block3 = colors.error;
+      block4 = colors.error;
       break;
   }
 

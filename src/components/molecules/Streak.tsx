@@ -1,16 +1,15 @@
-import { useTheme } from "expo-router";
 import { View, StyleSheet, Text } from "react-native";
 import { Flame } from "lucide-react-native";
-import { themeColors } from "@/lib/theme";
+import { useStoredTheme } from "@/lib/theme";
 
 export default function Streak() {
-  const { colors } = useTheme();
+  const { colors } = useStoredTheme();
 
   const streakCount = 0; // TODO
 
   return (
     <View style={styles.container}>
-      <Flame color={themeColors.common.red} fill={themeColors.common.orange} />
+      <Flame color={colors.flameOuter} fill={colors.flameInner} />
       <Text style={[styles.count, { color: colors.text }]}>{streakCount}</Text>
     </View>
   );

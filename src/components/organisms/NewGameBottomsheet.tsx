@@ -1,10 +1,10 @@
-import { themeColors } from "@/lib/theme";
 import { Levels } from "@/lib/types";
 import { BottomSheet, RNHostView } from "@expo/ui";
-import { useRouter, useTheme } from "expo-router";
+import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import LevelIcon from "./LevelIcon";
+import LevelIcon from "@/components/molecules/LevelIcon";
 import { generateRandomIdByLevel } from "@/lib/utils/challenge";
+import { useStoredTheme } from "@/lib/theme";
 
 interface NewGameBottomsheetProps {
   isPresented: boolean;
@@ -16,7 +16,7 @@ export default function NewGameBottomsheet({
   setIsPresented,
 }: NewGameBottomsheetProps) {
   const router = useRouter();
-  const { colors, dark } = useTheme();
+  const { colors } = useStoredTheme();
 
   const easyId = generateRandomIdByLevel(Levels.EASY);
   const mediumId = generateRandomIdByLevel(Levels.MEDIUM);
@@ -44,13 +44,11 @@ export default function NewGameBottomsheet({
               style={[
                 styles.rowDesc,
                 {
-                  color: dark
-                    ? themeColors.dark.secondaryText
-                    : themeColors.light.secondaryText,
+                  color: colors.textSecondary,
                 },
               ]}
             >
-              Build version
+              Build version {/* TODO */}
             </Text>
           </View>
           <LevelIcon level={Levels.EASY} />
@@ -72,13 +70,11 @@ export default function NewGameBottomsheet({
               style={[
                 styles.rowDesc,
                 {
-                  color: dark
-                    ? themeColors.dark.secondaryText
-                    : themeColors.light.secondaryText,
+                  color: colors.textSecondary,
                 },
               ]}
             >
-              Build version
+              Build version {/* TODO */}
             </Text>
           </View>
           <LevelIcon level={Levels.MEDIUM} />
@@ -98,13 +94,11 @@ export default function NewGameBottomsheet({
               style={[
                 styles.rowDesc,
                 {
-                  color: dark
-                    ? themeColors.dark.secondaryText
-                    : themeColors.light.secondaryText,
+                  color: colors.textSecondary,
                 },
               ]}
             >
-              Build version
+              Build version {/* TODO */}
             </Text>
           </View>
           <LevelIcon level={Levels.HARD} />
@@ -126,13 +120,11 @@ export default function NewGameBottomsheet({
               style={[
                 styles.rowDesc,
                 {
-                  color: dark
-                    ? themeColors.dark.secondaryText
-                    : themeColors.light.secondaryText,
+                  color: colors.textSecondary,
                 },
               ]}
             >
-              Build version
+              Build version {/* TODO */}
             </Text>
           </View>
           <LevelIcon level={Levels.EXTREME} />

@@ -1,19 +1,18 @@
-import { useTheme } from "expo-router";
 import { StyleSheet, View, Text } from "react-native";
 import { format, eachDayOfInterval, addDays } from "date-fns";
-import { themeColors } from "@/lib/theme";
 import {
   isDayBeforeToday,
   isDayCompleted,
   isDayToday,
 } from "@/lib/utils/calendar";
+import { useStoredTheme } from "@/lib/theme";
 
 interface CalendarProps {
   today: Date;
 }
 
 export default function Calendar({ today }: CalendarProps) {
-  const { colors, dark } = useTheme();
+  const { colors } = useStoredTheme();
 
   const year = today.getFullYear();
   const month = today.getMonth();
@@ -34,9 +33,7 @@ export default function Calendar({ today }: CalendarProps) {
             style={[
               styles.day,
               {
-                color: dark
-                  ? themeColors.dark.secondaryText
-                  : themeColors.light.secondaryText,
+                color: colors.textSecondary,
               },
             ]}
           >
@@ -58,8 +55,8 @@ export default function Calendar({ today }: CalendarProps) {
                   color: isToday ? "white" : colors.text,
                   backgroundColor: isToday
                     ? isCompleted
-                      ? themeColors.common.green
-                      : themeColors.common.red
+                      ? colors.success
+                      : colors.error
                     : undefined,
                   fontWeight: isToday ? "bold" : undefined,
                 },
@@ -73,8 +70,8 @@ export default function Calendar({ today }: CalendarProps) {
                   styles.completedMarker,
                   {
                     backgroundColor: isCompleted
-                      ? themeColors.common.green
-                      : themeColors.common.red,
+                      ? colors.success
+                      : colors.error,
                   },
                 ]}
               />

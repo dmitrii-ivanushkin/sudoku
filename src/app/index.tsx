@@ -1,20 +1,20 @@
 import { View, Text, StyleSheet } from "react-native";
-import DailyChallenge from "@/components/DailyChallenge";
-import MenuButton from "@/components/MenuButton";
+import DailyChallenge from "@/components/organisms/DailyChallenge";
+import MenuButton from "@/components/atoms/MenuButton";
 import { Titles } from "@/lib/types";
-import { useRouter, useTheme } from "expo-router";
+import { useRouter } from "expo-router";
 import { Plus } from "lucide-react-native";
-import ExperienceIndicator from "@/components/ExperienceIndicator";
-import { themeColors } from "@/lib/theme";
+import ExperienceIndicator from "@/components/molecules/ExperienceIndicator";
 import { getMaxXp } from "@/lib/utils/experience";
 import { useState } from "react";
-import NewGameBottomsheet from "@/components/NewGameBottomsheet";
+import NewGameBottomsheet from "@/components/organisms/NewGameBottomsheet";
+import { useStoredTheme } from "@/lib/theme";
 
 const CONTENT_WIDTH = 296;
 
 export default function IndexScreen() {
   const router = useRouter();
-  const { colors, dark } = useTheme();
+  const { colors } = useStoredTheme();
   const [isPresented, setIsPresented] = useState(false);
 
   const inProgressLevelId = 1; // TODO
@@ -33,9 +33,7 @@ export default function IndexScreen() {
               style={[
                 styles.xp,
                 {
-                  color: dark
-                    ? themeColors.dark.secondaryText
-                    : themeColors.light.secondaryText,
+                  color: colors.textSecondary,
                 },
               ]}
             >
@@ -48,7 +46,7 @@ export default function IndexScreen() {
             maxXp={maxXp}
           />
         </View>
-        <DailyChallenge width={CONTENT_WIDTH} />
+        <DailyChallenge />
         <View style={styles.control}>
           {hasUnfinishedGame && (
             <MenuButton
