@@ -1,6 +1,6 @@
 import { Levels } from "../types";
 
-export const generateRandomIdByLevel = (level: Levels) => {
+export const generateRandomIdByLevel = (level: Levels): number => {
   // TODO
   switch (level) {
     case Levels.EASY:

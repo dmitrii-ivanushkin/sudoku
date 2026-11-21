@@ -1,6 +1,6 @@
 import { Titles } from "../types";
 
-export const getMaxXp = (title: Titles) => {
+export const getMaxXp = (title: Titles): number => {
   switch (title) {
     case Titles.NOVICE:
       return 1000;

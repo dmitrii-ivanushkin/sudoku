@@ -1,4 +1,6 @@
-export const getMissingNumbers = (n: number) => {
+import { FieldNumber } from "../types";
+
+export const getMissingNumbers = (n: number): number => {
   switch (n) {
     case 1:
       return 1; // TODO
@@ -21,4 +23,32 @@ export const getMissingNumbers = (n: number) => {
     default:
       return 0; // TODO
   }
+};
+
+export const getInitialNumbers = (id: number): FieldNumber[] => {
+  if (id % 2 == 0) {
+    return [
+      { square: 1, num: 2, value: 1 },
+      { square: 2, num: 3, value: 2 },
+      { square: 3, num: 4, value: 3 },
+      { square: 4, num: 5, value: 4 },
+      { square: 5, num: 6, value: 5 },
+      { square: 6, num: 7, value: 6 },
+      { square: 7, num: 8, value: 7 },
+      { square: 8, num: 9, value: 8 },
+      { square: 9, num: 1, value: 9 },
+    ];
+  }
+
+  return [
+    { square: 1, num: 1, value: 1 },
+    { square: 2, num: 1, value: 2 },
+    { square: 3, num: 1, value: 3 },
+    { square: 4, num: 1, value: 4 },
+    { square: 5, num: 1, value: 5 },
+    { square: 6, num: 1, value: 6 },
+    { square: 7, num: 1, value: 7 },
+    { square: 8, num: 1, value: 8 },
+    { square: 9, num: 1, value: 9 },
+  ];
 };

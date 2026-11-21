@@ -7,7 +7,7 @@ const windowMargin = 12;
 const containerWidth = Dimensions.get("window").width - windowMargin * 2;
 
 interface SudokuNumbersProps {
-  onNumberClick: (n: number) => void;
+  onNumberClick: (value: number) => void;
 }
 
 export default function SudokuNumbers({ onNumberClick }: SudokuNumbersProps) {
@@ -18,7 +18,7 @@ export default function SudokuNumbers({ onNumberClick }: SudokuNumbersProps) {
       {Array.from({ length: 9 }).map((_, n) => (
         <Pressable key={n} onPress={() => onNumberClick(n + 1)}>
           <Card style={styles.numberCard}>
-            <Text style={[styles.numberLabel, { color: colors.text }]}>
+            <Text style={[styles.numberLabel, { color: colors.primary }]}>
               {n + 1}
             </Text>
             <Text style={[styles.numberDesc, { color: colors.textSecondary }]}>
