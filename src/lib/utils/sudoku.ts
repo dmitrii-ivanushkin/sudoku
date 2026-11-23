@@ -1,54 +1,63 @@
-import { FieldNumber } from "../types";
+import { FieldNumbers } from "../types";
 
-export const getMissingNumbers = (n: number): number => {
-  switch (n) {
-    case 1:
-      return 1; // TODO
-    case 2:
-      return 1; // TODO
-    case 3:
-      return 1; // TODO
-    case 4:
-      return 1; // TODO
-    case 5:
-      return 1; // TODO
-    case 6:
-      return 1; // TODO
-    case 7:
-      return 1; // TODO
-    case 8:
-      return 1; // TODO
-    case 9:
-      return 1; // TODO
-    default:
-      return 0; // TODO
+export const getMissingNumbers = (
+  value: number,
+  initialNumbers: FieldNumbers,
+  userNumbers: FieldNumbers,
+): number => {
+  const valuesMap = new Map([
+    [1, 0],
+    [2, 0],
+    [3, 0],
+    [4, 0],
+    [5, 0],
+    [6, 0],
+    [7, 0],
+    [8, 0],
+    [9, 0],
+  ]);
+
+  Array.from(initialNumbers.entries()).forEach((element) => {
+    if (element[1] === value) {
+      const curCnt = valuesMap.get(value) ?? 0;
+      valuesMap.set(value, curCnt + 1);
+    }
+  });
+
+  Array.from(userNumbers.entries()).forEach((element) => {
+    if (element[1] === value) {
+      const curCnt = valuesMap.get(value) ?? 0;
+      valuesMap.set(value, curCnt + 1);
+    }
+  });
+
+  const valuesArr = Array.from(valuesMap.entries());
+
+  for (let i = 0; i < valuesArr.length; i++) {
+    const curCnt = valuesMap.get(value) ?? 0;
+    return 9 - curCnt;
   }
+
+  return 9;
 };
 
-export const getInitialNumbers = (id: number): FieldNumber[] => {
-  if (id % 2 == 0) {
-    return [
-      { square: 1, num: 2, value: 1 },
-      { square: 2, num: 3, value: 2 },
-      { square: 3, num: 4, value: 3 },
-      { square: 4, num: 5, value: 4 },
-      { square: 5, num: 6, value: 5 },
-      { square: 6, num: 7, value: 6 },
-      { square: 7, num: 8, value: 7 },
-      { square: 8, num: 9, value: 8 },
-      { square: 9, num: 1, value: 9 },
-    ];
+export const getInitialNumbers = (id: number): FieldNumbers => {
+  // TODO
+  const example = new Map([
+    ["1-2", 1],
+    ["2-2", 2],
+    ["3-3", 3],
+    ["4-4", 4],
+    ["5-5", 5],
+    ["6-6", 6],
+    ["7-7", 7],
+    ["8-8", 9],
+    ["9-9", 8],
+  ]);
+
+  if (id % 2 === 0) {
+    return example;
   }
 
-  return [
-    { square: 1, num: 1, value: 1 },
-    { square: 2, num: 1, value: 2 },
-    { square: 3, num: 1, value: 3 },
-    { square: 4, num: 1, value: 4 },
-    { square: 5, num: 1, value: 5 },
-    { square: 6, num: 1, value: 6 },
-    { square: 7, num: 1, value: 7 },
-    { square: 8, num: 1, value: 8 },
-    { square: 9, num: 1, value: 9 },
-  ];
+  return example;
 };

@@ -1,20 +1,19 @@
 import SudokuControls from "@/components/molecules/sudoku/SudokuControls";
 import SudokuField from "@/components/molecules/sudoku/SudokuField";
 import SudokuNumbers from "@/components/molecules/sudoku/SudokuNumbers";
-import { FieldCoordinates, FieldNumber } from "@/lib/types";
+import { FieldCoordinates, FieldNumbers } from "@/lib/types";
 import { getInitialNumbers } from "@/lib/utils/sudoku";
 import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 
-const noActiveField: FieldCoordinates = { square: null, num: null };
+const noActiveField: FieldCoordinates = { box: null, tile: null };
 
 export default function ChallengeScreen() {
   const { id } = useLocalSearchParams();
   const [activeField, setActiveField] =
     useState<FieldCoordinates>(noActiveField);
-  const [userNumbers, setUserNumbers] = useState<FieldNumber[]>([]);
-
+  const [userNumbers, setUserNumbers] = useState<FieldNumbers>(new Map());
   const initialNumbers = getInitialNumbers(Number(id));
 
   const onFieldClick = (coordinates: FieldCoordinates) => {
@@ -22,14 +21,12 @@ export default function ChallengeScreen() {
   };
 
   const onNumberClick = (value: number) => {
-    if (!activeField.square || !activeField.num) return;
+    if (!activeField.box || !activeField.tile) return;
 
-    // TODO decouple
+    const clonedMap = new Map(userNumbers);
+    clonedMap.set(`${activeField.box}-${activeField.tile}`, value);
 
-    setUserNumbers([
-      ...userNumbers,
-      { square: activeField.square, num: activeField.num, value: value },
-    ]);
+    setUserNumbers(clonedMap);
   };
 
   return (
@@ -41,7 +38,11 @@ export default function ChallengeScreen() {
         userNumbers={userNumbers}
       />
       <SudokuControls />
-      <SudokuNumbers onNumberClick={onNumberClick} />
+      <SudokuNumbers
+        initialNumbers={initialNumbers}
+        userNumbers={userNumbers}
+        onNumberClick={onNumberClick}
+      />
     </View>
   );
 }

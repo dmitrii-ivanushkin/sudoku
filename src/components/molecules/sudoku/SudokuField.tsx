@@ -1,11 +1,11 @@
 import { useStoredTheme } from "@/lib/theme";
-import { FieldCoordinates, FieldNumber } from "@/lib/types";
+import { FieldCoordinates, FieldNumbers } from "@/lib/types";
 import { Dimensions, Pressable, StyleSheet, Text, View } from "react-native";
 
 const windowMargin = 12;
 const containerWidth = Dimensions.get("window").width - windowMargin * 2;
-const squareWidth = containerWidth / 3;
-const numberWidth = squareWidth / 3;
+const boxWidth = containerWidth / 3;
+const numberWidth = boxWidth / 3;
 
 enum NumberType {
   INITIAL,
@@ -13,8 +13,8 @@ enum NumberType {
 }
 
 interface SudokuFieldProps {
-  initialNumbers: FieldNumber[];
-  userNumbers: FieldNumber[];
+  initialNumbers: FieldNumbers;
+  userNumbers: FieldNumbers;
   activeField: FieldCoordinates;
   onFieldClick: (coordinates: FieldCoordinates) => void;
 }
@@ -28,21 +28,17 @@ export default function SudokuField({
   const { colors, dark } = useStoredTheme();
 
   const getFieldNumberByCoordinates = (
-    square: number,
-    num: number,
+    box: number,
+    tile: number,
   ): { value: number; type: NumberType } | null => {
-    for (let i = 0; i < initialNumbers.length; i++) {
-      const e = initialNumbers[i];
-      if (e.square === square && e.num === num) {
-        return { value: e.value, type: NumberType.INITIAL };
-      }
+    const initialValue = initialNumbers.get(`${box}-${tile}`);
+    if (initialValue) {
+      return { value: initialValue, type: NumberType.INITIAL };
     }
 
-    for (let i = 0; i < userNumbers.length; i++) {
-      const e = userNumbers[i];
-      if (e.square === square && e.num === num) {
-        return { value: e.value, type: NumberType.USER };
-      }
+    const userValue = userNumbers.get(`${box}-${tile}`);
+    if (userValue) {
+      return { value: userValue, type: NumberType.USER };
     }
 
     return null;
@@ -60,29 +56,30 @@ export default function SudokuField({
         },
       ]}
     >
-      {Array.from({ length: 9 }).map((_, s) => (
+      {Array.from({ length: 9 }).map((_, box) => (
         <View
-          key={s}
+          key={box}
           style={[
-            styles.square,
+            styles.box,
             {
               backgroundColor: colors.card,
               outlineColor: colors.border,
             },
           ]}
         >
-          {Array.from({ length: 9 }).map((_, n) => {
-            const numberPair = getFieldNumberByCoordinates(s + 1, n + 1);
+          {Array.from({ length: 9 }).map((_, tile) => {
+            const numberPair = getFieldNumberByCoordinates(box + 1, tile + 1);
 
             return (
               <Pressable
-                key={n}
-                onPress={() => onFieldClick({ square: s + 1, num: n + 1 })}
+                key={tile}
+                onPress={() => onFieldClick({ box: box + 1, tile: tile + 1 })}
                 style={[
                   styles.numberContainer,
                   {
                     backgroundColor:
-                      activeField.square === s + 1 && activeField.num === n + 1
+                      activeField.box === box + 1 &&
+                      activeField.tile === tile + 1
                         ? colors.secondary
                         : colors.card,
                     outlineColor: colors.border,
@@ -121,9 +118,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
   },
-  square: {
-    width: squareWidth,
-    height: squareWidth,
+  box: {
+    width: boxWidth,
+    height: boxWidth,
     flexDirection: "row",
     flexWrap: "wrap",
     outlineWidth: 2,

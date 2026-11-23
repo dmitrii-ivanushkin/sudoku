@@ -14,6 +14,6 @@ export enum Titles {
 
 export type ThemeOption = "system" | "light" | "dark";
 
-export type FieldCoordinates = { square: number | null; num: number | null };
+export type FieldCoordinates = { box: number | null; tile: number | null };
 
-export type FieldNumber = { square: number; num: number; value: number };
+export type FieldNumbers = Map<string, number>;
