@@ -13,8 +13,8 @@ import migrations from "../../drizzle/migrations";
 import { useDrizzleStudio } from "expo-drizzle-studio-plugin";
 import { openDatabaseSync, SQLiteProvider } from "expo-sqlite";
 import { drizzle } from "drizzle-orm/expo-sqlite";
+import { DB_NAME } from "@/lib/db/client";
 
-const DB_NAME = "sudoku.db";
 const queryClient = new QueryClient();
 SplashScreen.preventAutoHideAsync();
 
@@ -54,7 +54,6 @@ export default function RootLayout() {
         <SQLiteProvider
           databaseName={DB_NAME}
           options={{ enableChangeListener: true }}
-          useSuspense
         >
           <QueryClientProvider client={queryClient}>
             <ThemeProvider value={theme}>

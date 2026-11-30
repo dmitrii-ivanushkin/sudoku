@@ -1,40 +1,32 @@
 import { View, Text, StyleSheet } from "react-native";
 import DailyChallenge from "@/components/organisms/DailyChallenge";
 import MenuButton from "@/components/atoms/MenuButton";
-import { useRouter } from "expo-router";
+import { Redirect, useRouter } from "expo-router";
 import { Plus } from "lucide-react-native";
 import ExperienceIndicator from "@/components/molecules/ExperienceIndicator";
 import { getMaxXp } from "@/lib/utils/experience";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import NewGameBottomsheet from "@/components/organisms/NewGameBottomsheet";
 import { useStoredTheme } from "@/lib/theme";
-import { User, users } from "@/lib/db/schema";
-import { useSQLiteContext } from "expo-sqlite";
-import { drizzle } from "drizzle-orm/expo-sqlite";
+import { useGetUsers } from "@/lib/db/hooks/useGetUsers";
+import LoadingScreen from "@/components/atoms/LoadingScreen";
 
 const CONTENT_WIDTH = 296;
 
 export default function IndexScreen() {
   const router = useRouter();
-  const db = useSQLiteContext();
-  const drizzleDb = drizzle(db);
   const { colors } = useStoredTheme();
+  const { data: users, status: usersStatus, error: usersError } = useGetUsers();
 
   const [isPresented, setIsPresented] = useState(false);
-  const [user, setUser] = useState<User | null>(null);
-
-  useEffect(() => {
-    (async () => {
-      const result = await drizzleDb.select().from(users);
-
-      setUser(result[0]);
-    })();
-  }, [drizzleDb]);
 
   const inProgressLevelId = 1; // TODO
   const hasUnfinishedGame = true; // TODO
 
-  if (!user) return null;
+  if (usersStatus === "pending") return <LoadingScreen />;
+  if (usersError) return null;
+  if (usersStatus === "success" && users.length === 0)
+    return <Redirect href="/onboarding" />;
 
   return (
     <>
@@ -42,7 +34,7 @@ export default function IndexScreen() {
         <View style={styles.hero}>
           <View style={styles.titleContainer}>
             <Text style={[styles.title, { color: colors.text }]}>
-              {user.title}
+              {users[0].title}
             </Text>
             <Text
               style={[
@@ -52,13 +44,13 @@ export default function IndexScreen() {
                 },
               ]}
             >
-              {user.xp} / {getMaxXp(user.title)} XP
+              {users[0].xp} / {getMaxXp(users[0].title)} XP
             </Text>
           </View>
           <ExperienceIndicator
             width={CONTENT_WIDTH}
-            userXp={user.xp}
-            maxXp={getMaxXp(user.title)}
+            userXp={users[0].xp}
+            maxXp={getMaxXp(users[0].title)}
           />
         </View>
         <DailyChallenge />

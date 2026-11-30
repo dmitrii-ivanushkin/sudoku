@@ -4,7 +4,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text } from "react-native";
 
 interface MenuButtonProps {
   icon?: LucideIcon;
-  isLoading?: boolean;
+  isPending?: boolean;
   onPress: () => void;
   variant?: "primary" | "secondary" | "ghost";
   size?: "big" | "small";
@@ -14,7 +14,7 @@ interface MenuButtonProps {
 
 export default function MenuButton({
   icon: Icon,
-  isLoading,
+  isPending,
   onPress,
   variant = "primary",
   size = "big",
@@ -36,16 +36,15 @@ export default function MenuButton({
         },
       ]}
     >
-      {Icon && !isLoading && (
+      {Icon && !isPending && (
         <Icon
           style={styles.icon}
           size={size === "big" ? 20 : 16}
           color={variant === "primary" ? "white" : colors.primary}
         />
       )}
-      {isLoading ? (
+      {isPending ? (
         <ActivityIndicator
-          style={styles.icon}
           size={size === "big" ? 20 : 16}
           color={variant === "primary" ? "white" : colors.primary}
         />

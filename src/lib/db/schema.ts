@@ -36,5 +36,6 @@ export const users = sqliteTable("users", {
 });
 
 export type User = typeof users.$inferSelect;
+export type NewUser = typeof users.$inferInsert;
 export type GameSession = typeof gameSessions.$inferSelect;
 export type Challenge = typeof challenges.$inferSelect;
