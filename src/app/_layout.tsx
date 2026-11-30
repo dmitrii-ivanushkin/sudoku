@@ -70,7 +70,7 @@ export default function RootLayout() {
 function RootRouter() {
   return (
     <Stack>
-      <Stack.Screen name="index" options={{ header: () => <IndexHeader /> }} />
+      <Stack.Screen name="index" />
       <Stack.Screen name="onboarding" options={{ headerShown: false }} />
       <Stack.Screen
         name="settings"

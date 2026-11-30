@@ -20,7 +20,7 @@ export default function SettingsScreen() {
   const theme = useThemeStore((state) => state.theme);
   const setTheme = useThemeStore((state) => state.setTheme);
 
-  const version = Constants.expoConfig?.version ?? "?.?.?"; // TODO
+  const version = Constants.expoConfig?.version ?? "?.?.?";
 
   return (
     <View style={styles.container}>

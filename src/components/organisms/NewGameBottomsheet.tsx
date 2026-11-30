@@ -2,9 +2,15 @@ import { BottomSheet, RNHostView } from "@expo/ui";
 import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import LevelIcon from "@/components/molecules/LevelIcon";
-import { generateRandomIdByLevel } from "@/lib/utils/challenge";
 import { useStoredTheme } from "@/lib/theme";
 import { Levels } from "@/lib/db/schema";
+
+const CHALLENGE_OPTIONS = {
+  Easy: "Plenty of clues and straightforward logic",
+  Medium: "Fewer clues and more challenging patterns",
+  Hard: "Limited clues and advanced solving techniques",
+  Extreme: "Very few clues and complex logical deductions",
+} satisfies Record<Levels, string>;
 
 interface NewGameBottomsheetProps {
   isPresented: boolean;
@@ -18,10 +24,11 @@ export default function NewGameBottomsheet({
   const router = useRouter();
   const { colors } = useStoredTheme();
 
-  const easyId = generateRandomIdByLevel(Levels.EASY);
-  const mediumId = generateRandomIdByLevel(Levels.MEDIUM);
-  const hardId = generateRandomIdByLevel(Levels.HARD);
-  const extremeId = generateRandomIdByLevel(Levels.EXTREME);
+  const handleCreateChallengeByLevel = (level: Levels) => {
+    setIsPresented(false);
+    const id = 1; // TODO
+    router.push(`/challenge/${id}`);
+  };
 
   return (
     <BottomSheet
@@ -30,106 +37,31 @@ export default function NewGameBottomsheet({
       snapPoints={["half", "full"]}
       containerColor={colors.card}
     >
-      <RNHostView matchContents={{ vertical: true }}>
-        <Pressable
-          style={styles.row}
-          onPress={() => {
-            setIsPresented(false);
-            router.push(`/challenge/${easyId}`);
-          }}
-        >
-          <View style={styles.col}>
-            <Text style={[styles.rowTitle, { color: colors.text }]}>Easy</Text>
-            <Text
-              style={[
-                styles.rowDesc,
-                {
-                  color: colors.textSecondary,
-                },
-              ]}
-            >
-              Build version {/* TODO */}
-            </Text>
-          </View>
-          <LevelIcon level={Levels.EASY} />
-        </Pressable>
-      </RNHostView>
-      <RNHostView matchContents={{ vertical: true }}>
-        <Pressable
-          style={styles.row}
-          onPress={() => {
-            setIsPresented(false);
-            router.push(`/challenge/${mediumId}`);
-          }}
-        >
-          <View style={styles.col}>
-            <Text style={[styles.rowTitle, { color: colors.text }]}>
-              Medium
-            </Text>
-            <Text
-              style={[
-                styles.rowDesc,
-                {
-                  color: colors.textSecondary,
-                },
-              ]}
-            >
-              Build version {/* TODO */}
-            </Text>
-          </View>
-          <LevelIcon level={Levels.MEDIUM} />
-        </Pressable>
-      </RNHostView>
-      <RNHostView matchContents={{ vertical: true }}>
-        <Pressable
-          style={styles.row}
-          onPress={() => {
-            setIsPresented(false);
-            router.push(`/challenge/${hardId}`);
-          }}
-        >
-          <View style={styles.col}>
-            <Text style={[styles.rowTitle, { color: colors.text }]}>Hard</Text>
-            <Text
-              style={[
-                styles.rowDesc,
-                {
-                  color: colors.textSecondary,
-                },
-              ]}
-            >
-              Build version {/* TODO */}
-            </Text>
-          </View>
-          <LevelIcon level={Levels.HARD} />
-        </Pressable>
-      </RNHostView>
-      <RNHostView matchContents={{ vertical: true }}>
-        <Pressable
-          style={styles.row}
-          onPress={() => {
-            setIsPresented(false);
-            router.push(`/challenge/${extremeId}`);
-          }}
-        >
-          <View style={styles.col}>
-            <Text style={[styles.rowTitle, { color: colors.text }]}>
-              Extreme
-            </Text>
-            <Text
-              style={[
-                styles.rowDesc,
-                {
-                  color: colors.textSecondary,
-                },
-              ]}
-            >
-              Build version {/* TODO */}
-            </Text>
-          </View>
-          <LevelIcon level={Levels.EXTREME} />
-        </Pressable>
-      </RNHostView>
+      {(Object.keys(CHALLENGE_OPTIONS) as Levels[]).map((key) => (
+        <RNHostView key={key} matchContents={{ vertical: true }}>
+          <Pressable
+            style={styles.row}
+            onPress={() => handleCreateChallengeByLevel(key)}
+          >
+            <View style={styles.col}>
+              <Text style={[styles.rowTitle, { color: colors.text }]}>
+                {key}
+              </Text>
+              <Text
+                style={[
+                  styles.rowDesc,
+                  {
+                    color: colors.textSecondary,
+                  },
+                ]}
+              >
+                {CHALLENGE_OPTIONS[key]}
+              </Text>
+            </View>
+            <LevelIcon level={key} />
+          </Pressable>
+        </RNHostView>
+      ))}
     </BottomSheet>
   );
 }

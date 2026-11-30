@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
-import { users } from "../schema";
-import { userKeys } from "./keys";
-import { useDatabase } from "../client";
+import { users } from "../../schema";
+import { userKeys } from "../keys";
+import { useDatabase } from "../../client";
 
 export const useGetUsers = () => {
   const db = useDatabase();

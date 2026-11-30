@@ -1,0 +1,1 @@
+ALTER TABLE `users` ADD `streakCount` integer DEFAULT 0 NOT NULL;

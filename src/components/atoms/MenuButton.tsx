@@ -4,6 +4,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text } from "react-native";
 
 interface MenuButtonProps {
   icon?: LucideIcon;
+  disabled?: boolean;
   isPending?: boolean;
   onPress: () => void;
   variant?: "primary" | "secondary" | "ghost";
@@ -14,6 +15,7 @@ interface MenuButtonProps {
 
 export default function MenuButton({
   icon: Icon,
+  disabled,
   isPending,
   onPress,
   variant = "primary",
@@ -26,6 +28,7 @@ export default function MenuButton({
   return (
     <Pressable
       onPress={onPress}
+      disabled={disabled}
       style={[
         styles.buttonContainer,
         {

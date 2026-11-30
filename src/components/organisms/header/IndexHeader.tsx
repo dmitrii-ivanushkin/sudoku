@@ -3,8 +3,13 @@ import { View, StyleSheet, Pressable } from "react-native";
 import Streak from "@/components/molecules/Streak";
 import { Settings } from "lucide-react-native";
 import { useStoredTheme } from "@/lib/theme";
+import { User } from "@/lib/db/schema";
 
-export default function IndexHeader() {
+interface IndexHederProps {
+  user: User;
+}
+
+export default function IndexHeader({ user }: IndexHederProps) {
   const router = useRouter();
   const { colors, dark } = useStoredTheme();
 
@@ -23,7 +28,7 @@ export default function IndexHeader() {
       ]}
     >
       <View>
-        <Streak />
+        <Streak count={user.streakCount} />
       </View>
       <Pressable hitSlop={12} onPress={() => router.push("/settings")}>
         <Settings color={colors.textSecondary} />

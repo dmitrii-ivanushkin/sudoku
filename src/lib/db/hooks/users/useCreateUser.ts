@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { NewUser, users } from "../schema";
-import { userKeys } from "./keys";
-import { useDatabase } from "../client";
+import { useDatabase } from "../../client";
+import { NewUser, users } from "../../schema";
+import { userKeys } from "../keys";
 
 export const useCreateUser = () => {
   const queryClient = useQueryClient();

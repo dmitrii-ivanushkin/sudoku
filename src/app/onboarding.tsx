@@ -3,8 +3,9 @@ import { Redirect } from "expo-router";
 import { useStoredTheme } from "@/lib/theme";
 import MenuButton from "@/components/atoms/MenuButton";
 import LoadingScreen from "@/components/atoms/LoadingScreen";
-import { useGetUsers } from "@/lib/db/hooks/useGetUsers";
-import { useCreateUser } from "@/lib/db/hooks/useCreateUser";
+import { useGetUsers } from "@/lib/db/hooks/users/useGetUsers";
+import { useCreateUser } from "@/lib/db/hooks/users/useCreateUser";
+import { Titles } from "@/lib/db/schema";
 
 const CONTENT_WIDTH = 296;
 
@@ -15,7 +16,12 @@ export default function OnboardingScreen() {
     useCreateUser();
 
   const handleCreate = async () => {
-    await createUser({});
+    await createUser({
+      title: Titles.NOVICE,
+      xp: 0,
+      unfinishedSessionId: null,
+      streakCount: 0,
+    });
   };
 
   if (usersStatus === "pending") return <LoadingScreen />;

@@ -2,15 +2,17 @@ import { View, StyleSheet, Text } from "react-native";
 import { Flame } from "lucide-react-native";
 import { useStoredTheme } from "@/lib/theme";
 
-export default function Streak() {
-  const { colors } = useStoredTheme();
+interface StreakProps {
+  count: number;
+}
 
-  const streakCount = 0; // TODO
+export default function Streak({ count }: StreakProps) {
+  const { colors } = useStoredTheme();
 
   return (
     <View style={styles.container}>
       <Flame color={colors.flameOuter} fill={colors.flameInner} />
-      <Text style={[styles.count, { color: colors.text }]}>{streakCount}</Text>
+      <Text style={[styles.count, { color: colors.text }]}>{count}</Text>
     </View>
   );
 }

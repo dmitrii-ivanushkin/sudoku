@@ -1,0 +1,1 @@
+ALTER TABLE `users` ADD `unfinished_session_id` integer REFERENCES game_sessions(id);

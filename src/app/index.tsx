@@ -1,15 +1,16 @@
 import { View, Text, StyleSheet } from "react-native";
 import DailyChallenge from "@/components/organisms/DailyChallenge";
 import MenuButton from "@/components/atoms/MenuButton";
-import { Redirect, useRouter } from "expo-router";
+import { Redirect, Stack, useRouter } from "expo-router";
 import { Plus } from "lucide-react-native";
 import ExperienceIndicator from "@/components/molecules/ExperienceIndicator";
 import { getMaxXp } from "@/lib/utils/experience";
 import { useState } from "react";
 import NewGameBottomsheet from "@/components/organisms/NewGameBottomsheet";
 import { useStoredTheme } from "@/lib/theme";
-import { useGetUsers } from "@/lib/db/hooks/useGetUsers";
+import { useGetUsers } from "@/lib/db/hooks/users/useGetUsers";
 import LoadingScreen from "@/components/atoms/LoadingScreen";
+import { IndexHeader } from "@/components/organisms/header";
 
 const CONTENT_WIDTH = 296;
 
@@ -20,9 +21,6 @@ export default function IndexScreen() {
 
   const [isPresented, setIsPresented] = useState(false);
 
-  const inProgressLevelId = 1; // TODO
-  const hasUnfinishedGame = true; // TODO
-
   if (usersStatus === "pending") return <LoadingScreen />;
   if (usersError) return null;
   if (usersStatus === "success" && users.length === 0)
@@ -30,6 +28,9 @@ export default function IndexScreen() {
 
   return (
     <>
+      <Stack.Screen
+        options={{ header: () => <IndexHeader user={users[0]} /> }}
+      />
       <View style={styles.container}>
         <View style={styles.hero}>
           <View style={styles.titleContainer}>
@@ -55,9 +56,11 @@ export default function IndexScreen() {
         </View>
         <DailyChallenge />
         <View style={styles.control}>
-          {hasUnfinishedGame && (
+          {!!users[0].unfinishedSessionId && (
             <MenuButton
-              onPress={() => router.push(`/challenge/${inProgressLevelId}`)}
+              onPress={() =>
+                router.push(`/challenge/${users[0].unfinishedSessionId}`)
+              }
               variant="secondary"
               text="Continue"
             />
@@ -89,6 +92,7 @@ const styles = StyleSheet.create({
     gap: 18,
   },
   control: {
+    height: 96,
     gap: 18,
   },
   titleContainer: {

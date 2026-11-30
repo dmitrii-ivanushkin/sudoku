@@ -8,7 +8,7 @@ import { isDayCompleted } from "@/lib/utils/calendar";
 import { format } from "date-fns";
 import Card from "@/components/atoms/Card";
 import { useStoredTheme } from "@/lib/theme";
-import { Levels } from "@/lib/db/schema";
+import { getLevelByDay } from "@/lib/utils/challenge";
 
 export default function DailyChallenge() {
   const router = useRouter();
@@ -16,7 +16,7 @@ export default function DailyChallenge() {
 
   const today = new Date();
   const isCompleted = isDayCompleted(Number(format(today, "dd")));
-  const level = Levels.EXTREME; // TODO
+  const level = getLevelByDay(Number(format(today, "dd")));
   const dailyChallengeId = 1; // TODO
 
   return (
@@ -44,7 +44,7 @@ export default function DailyChallenge() {
             width="100%"
             onPress={() => router.push(`/challenge/${dailyChallengeId}`)}
             variant="ghost"
-            text="Start challenge"
+            text="Start Challenge"
             size="small"
           />
         )}
