@@ -1,6 +1,6 @@
 import { View, StyleSheet } from "react-native";
-import { Levels } from "@/lib/types";
 import { useStoredTheme } from "@/lib/theme";
+import { Levels } from "@/lib/db/schema";
 
 interface LevelIconProps {
   level: Levels;

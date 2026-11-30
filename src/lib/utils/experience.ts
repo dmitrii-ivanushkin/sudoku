@@ -1,4 +1,4 @@
-import { Titles } from "../types";
+import { Titles } from "../db/schema";
 
 export const getMaxXp = (title: Titles): number => {
   switch (title) {

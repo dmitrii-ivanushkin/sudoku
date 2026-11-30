@@ -1,9 +1,10 @@
 import { useStoredTheme } from "@/lib/theme";
 import { type LucideIcon } from "lucide-react-native";
-import { Pressable, StyleSheet, Text } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, Text } from "react-native";
 
 interface MenuButtonProps {
   icon?: LucideIcon;
+  isLoading?: boolean;
   onPress: () => void;
   variant?: "primary" | "secondary" | "ghost";
   size?: "big" | "small";
@@ -13,6 +14,7 @@ interface MenuButtonProps {
 
 export default function MenuButton({
   icon: Icon,
+  isLoading,
   onPress,
   variant = "primary",
   size = "big",
@@ -34,24 +36,32 @@ export default function MenuButton({
         },
       ]}
     >
-      {Icon && (
+      {Icon && !isLoading && (
         <Icon
           style={styles.icon}
           size={size === "big" ? 20 : 16}
           color={variant === "primary" ? "white" : colors.primary}
         />
       )}
-      <Text
-        style={[
-          styles.buttonText,
-          {
-            color: variant === "primary" ? "white" : colors.primary,
-            fontSize: size === "big" ? 16 : 12,
-          },
-        ]}
-      >
-        {text}
-      </Text>
+      {isLoading ? (
+        <ActivityIndicator
+          style={styles.icon}
+          size={size === "big" ? 20 : 16}
+          color={variant === "primary" ? "white" : colors.primary}
+        />
+      ) : (
+        <Text
+          style={[
+            styles.buttonText,
+            {
+              color: variant === "primary" ? "white" : colors.primary,
+              fontSize: size === "big" ? 16 : 12,
+            },
+          ]}
+        >
+          {text}
+        </Text>
+      )}
     </Pressable>
   );
 }

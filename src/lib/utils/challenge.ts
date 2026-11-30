@@ -1,4 +1,4 @@
-import { Levels } from "../types";
+import { Levels } from "../db/schema";
 
 export const generateRandomIdByLevel = (level: Levels): number => {
   // TODO

@@ -1,34 +1,49 @@
 import { View, Text, StyleSheet } from "react-native";
 import DailyChallenge from "@/components/organisms/DailyChallenge";
 import MenuButton from "@/components/atoms/MenuButton";
-import { Titles } from "@/lib/types";
 import { useRouter } from "expo-router";
 import { Plus } from "lucide-react-native";
 import ExperienceIndicator from "@/components/molecules/ExperienceIndicator";
 import { getMaxXp } from "@/lib/utils/experience";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import NewGameBottomsheet from "@/components/organisms/NewGameBottomsheet";
 import { useStoredTheme } from "@/lib/theme";
+import { User, users } from "@/lib/db/schema";
+import { useSQLiteContext } from "expo-sqlite";
+import { drizzle } from "drizzle-orm/expo-sqlite";
 
 const CONTENT_WIDTH = 296;
 
 export default function IndexScreen() {
   const router = useRouter();
+  const db = useSQLiteContext();
+  const drizzleDb = drizzle(db);
   const { colors } = useStoredTheme();
+
   const [isPresented, setIsPresented] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    (async () => {
+      const result = await drizzleDb.select().from(users);
+
+      setUser(result[0]);
+    })();
+  }, [drizzleDb]);
 
   const inProgressLevelId = 1; // TODO
   const hasUnfinishedGame = true; // TODO
-  const title = Titles.NOVICE; // TODO
-  const userXp = 100; // TODO
-  const maxXp = getMaxXp(title);
+
+  if (!user) return null;
 
   return (
     <>
       <View style={styles.container}>
         <View style={styles.hero}>
           <View style={styles.titleContainer}>
-            <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
+            <Text style={[styles.title, { color: colors.text }]}>
+              {user.title}
+            </Text>
             <Text
               style={[
                 styles.xp,
@@ -37,13 +52,13 @@ export default function IndexScreen() {
                 },
               ]}
             >
-              {userXp} / {maxXp} XP
+              {user.xp} / {getMaxXp(user.title)} XP
             </Text>
           </View>
           <ExperienceIndicator
             width={CONTENT_WIDTH}
-            userXp={userXp}
-            maxXp={maxXp}
+            userXp={user.xp}
+            maxXp={getMaxXp(user.title)}
           />
         </View>
         <DailyChallenge />

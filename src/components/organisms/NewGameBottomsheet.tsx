@@ -1,10 +1,10 @@
-import { Levels } from "@/lib/types";
 import { BottomSheet, RNHostView } from "@expo/ui";
 import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import LevelIcon from "@/components/molecules/LevelIcon";
 import { generateRandomIdByLevel } from "@/lib/utils/challenge";
 import { useStoredTheme } from "@/lib/theme";
+import { Levels } from "@/lib/db/schema";
 
 interface NewGameBottomsheetProps {
   isPresented: boolean;

@@ -1,6 +1,5 @@
 import { useRouter } from "expo-router";
 import { View, StyleSheet, Text } from "react-native";
-import { Levels } from "@/lib/types";
 import { Check, Play } from "lucide-react-native";
 import LevelIcon from "@/components/molecules/LevelIcon";
 import Calendar from "../molecules/Calendar";
@@ -9,6 +8,7 @@ import { isDayCompleted } from "@/lib/utils/calendar";
 import { format } from "date-fns";
 import Card from "@/components/atoms/Card";
 import { useStoredTheme } from "@/lib/theme";
+import { Levels } from "@/lib/db/schema";
 
 export default function DailyChallenge() {
   const router = useRouter();

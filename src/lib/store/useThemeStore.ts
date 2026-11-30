@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import Storage from "expo-sqlite/kv-store";
 import { ThemeOption } from "../types";
 
 interface ThemeState {
@@ -16,7 +16,7 @@ const useThemeStore = create(
     }),
     {
       name: "sudoku-theme-store",
-      storage: createJSONStorage(() => AsyncStorage),
+      storage: createJSONStorage(() => Storage),
     },
   ),
 );
