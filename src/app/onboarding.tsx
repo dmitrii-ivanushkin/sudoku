@@ -5,7 +5,7 @@ import MenuButton from "@/components/atoms/MenuButton";
 import LoadingScreen from "@/components/atoms/LoadingScreen";
 import { useGetUsers } from "@/lib/db/hooks/users/useGetUsers";
 import { useCreateUser } from "@/lib/db/hooks/users/useCreateUser";
-import { Titles } from "@/lib/db/schema";
+import { Title } from "@/lib/db/schema";
 
 const CONTENT_WIDTH = 296;
 
@@ -17,7 +17,7 @@ export default function OnboardingScreen() {
 
   const handleCreate = async () => {
     await createUser({
-      title: Titles.NOVICE,
+      title: Title.NOVICE,
       xp: 0,
       unfinishedSessionId: null,
       streakCount: 0,

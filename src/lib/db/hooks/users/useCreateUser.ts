@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useDatabase } from "../../client";
 import { NewUser, users } from "../../schema";
-import { userKeys } from "../keys";
+import { usersKeys } from "../keys";
 
 export const useCreateUser = () => {
   const queryClient = useQueryClient();
@@ -13,7 +13,7 @@ export const useCreateUser = () => {
       return result[0];
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: userKeys.all });
+      queryClient.invalidateQueries({ queryKey: usersKeys.all });
     },
   });
 };

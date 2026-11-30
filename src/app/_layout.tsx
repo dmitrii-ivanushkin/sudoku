@@ -1,7 +1,7 @@
 import { Stack, ThemeProvider } from "expo-router";
 import { useColorScheme } from "react-native";
 import { StatusBar } from "expo-status-bar";
-import { IndexHeader, Header } from "@/components/organisms/header";
+import { Header } from "@/components/organisms/header";
 import * as SplashScreen from "expo-splash-screen";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import useThemeStore from "@/lib/store/useThemeStore";

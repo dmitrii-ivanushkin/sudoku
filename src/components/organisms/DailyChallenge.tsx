@@ -1,14 +1,14 @@
 import { useRouter } from "expo-router";
 import { View, StyleSheet, Text } from "react-native";
 import { Check, Play } from "lucide-react-native";
-import LevelIcon from "@/components/molecules/LevelIcon";
+import DifficultyIcon from "@/components/molecules/DifficultyIcon";
 import Calendar from "../molecules/Calendar";
 import MenuButton from "@/components/atoms/MenuButton";
 import { isDayCompleted } from "@/lib/utils/calendar";
 import { format } from "date-fns";
 import Card from "@/components/atoms/Card";
 import { useStoredTheme } from "@/lib/theme";
-import { getLevelByDay } from "@/lib/utils/challenge";
+import { getDifficultyByDay } from "@/lib/utils/challenge";
 
 export default function DailyChallenge() {
   const router = useRouter();
@@ -16,7 +16,7 @@ export default function DailyChallenge() {
 
   const today = new Date();
   const isCompleted = isDayCompleted(Number(format(today, "dd")));
-  const level = getLevelByDay(Number(format(today, "dd")));
+  const difficulty = getDifficultyByDay(Number(format(today, "dd")));
   const dailyChallengeId = 1; // TODO
 
   return (
@@ -25,7 +25,7 @@ export default function DailyChallenge() {
         <Text style={[styles.title, { color: colors.text }]}>
           Daily challenge
         </Text>
-        <LevelIcon level={level} />
+        <DifficultyIcon difficulty={difficulty} />
       </View>
       <View style={styles.body}>
         <Calendar today={today} />

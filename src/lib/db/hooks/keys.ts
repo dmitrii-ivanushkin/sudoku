@@ -1,4 +1,8 @@
-export const userKeys = {
+export const usersKeys = {
   all: ["users"],
-  detail: (id: number) => [...userKeys.all, "detail", id],
+};
+
+export const challengesKeys = {
+  all: ["challenges"],
+  byDifficulties: () => [...challengesKeys.all, "group-by-difficulties"],
 };

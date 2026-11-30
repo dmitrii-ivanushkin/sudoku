@@ -1,12 +1,12 @@
 import { View, StyleSheet } from "react-native";
 import { useStoredTheme } from "@/lib/theme";
-import { Levels } from "@/lib/db/schema";
+import { Difficulty } from "@/lib/db/schema";
 
-interface LevelIconProps {
-  level: Levels;
+interface DifficultyIconProps {
+  difficulty: Difficulty;
 }
 
-export default function LevelIcon({ level }: LevelIconProps) {
+export default function DifficultyIcon({ difficulty }: DifficultyIconProps) {
   const { colors } = useStoredTheme();
 
   let block1 = colors.border;
@@ -14,20 +14,20 @@ export default function LevelIcon({ level }: LevelIconProps) {
   let block3 = colors.border;
   let block4 = colors.border;
 
-  switch (level) {
-    case Levels.EASY:
+  switch (difficulty) {
+    case Difficulty.EASY:
       block1 = colors.info;
       break;
-    case Levels.MEDIUM:
+    case Difficulty.MEDIUM:
       block1 = colors.success;
       block2 = colors.success;
       break;
-    case Levels.HARD:
+    case Difficulty.HARD:
       block1 = colors.warning;
       block2 = colors.warning;
       block3 = colors.warning;
       break;
-    case Levels.EXTREME:
+    case Difficulty.EXTREME:
       block1 = colors.error;
       block2 = colors.error;
       block3 = colors.error;

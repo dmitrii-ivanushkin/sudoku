@@ -1,14 +1,14 @@
-import { Titles } from "../db/schema";
+import { Title } from "../db/schema";
 
-export const getMaxXp = (title: Titles): number => {
+export const getMaxXp = (title: Title): number => {
   switch (title) {
-    case Titles.NOVICE:
+    case Title.NOVICE:
       return 1000;
-    case Titles.STUDENT:
+    case Title.STUDENT:
       return 5_0000;
-    case Titles.SCHOLAR:
+    case Title.SCHOLAR:
       return 25_000;
-    case Titles.VETERAN:
+    case Title.VETERAN:
       return 100_000;
   }
 };

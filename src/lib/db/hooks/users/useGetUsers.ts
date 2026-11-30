@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { users } from "../../schema";
-import { userKeys } from "../keys";
+import { usersKeys } from "../keys";
 import { useDatabase } from "../../client";
 
 export const useGetUsers = () => {
@@ -11,6 +11,6 @@ export const useGetUsers = () => {
       const result = await db.select().from(users);
       return result;
     },
-    queryKey: userKeys.all,
+    queryKey: usersKeys.all,
   });
 };

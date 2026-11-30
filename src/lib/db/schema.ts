@@ -1,13 +1,13 @@
 import { int, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
-export enum Levels {
+export enum Difficulty {
   EASY = "Easy",
   MEDIUM = "Medium",
   HARD = "Hard",
   EXTREME = "Extreme",
 }
 
-export enum Titles {
+export enum Title {
   NOVICE = "Novice",
   STUDENT = "Student",
   SCHOLAR = "Scholar",
@@ -16,14 +16,16 @@ export enum Titles {
 
 export const challenges = sqliteTable("challenges", {
   id: int().primaryKey({ autoIncrement: true }),
-  level: text().$type<Levels>().notNull().default(Levels.EASY),
+  difficulty: text().$type<Difficulty>().notNull().default(Difficulty.EASY),
+  clues: text(),
+  solution: text(),
   day: text(),
 });
 
 export const gameSessions = sqliteTable("game_sessions", {
   id: int().primaryKey({ autoIncrement: true }),
-  valuesState: text("values_state", { mode: "json" }),
-  draftsState: text("drafts_state", { mode: "json" }),
+  userValues: text("user_values"),
+  drafts: text(),
   challengeId: integer("challenge_id").references(() => challenges.id),
   duration: integer().notNull().default(0),
   finished: integer({ mode: "boolean" }),
@@ -31,7 +33,7 @@ export const gameSessions = sqliteTable("game_sessions", {
 
 export const users = sqliteTable("users", {
   id: int().primaryKey({ autoIncrement: true }),
-  title: text().$type<Titles>().notNull().default(Titles.NOVICE),
+  title: text().$type<Title>().notNull().default(Title.NOVICE),
   xp: int().notNull().default(0),
   streakCount: int("streak_count").notNull().default(0),
   unfinishedSessionId: integer("unfinished_session_id").references(

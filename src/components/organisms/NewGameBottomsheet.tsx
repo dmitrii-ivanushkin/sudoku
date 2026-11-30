@@ -1,16 +1,17 @@
 import { BottomSheet, RNHostView } from "@expo/ui";
 import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import LevelIcon from "@/components/molecules/LevelIcon";
+import DifficultyIcon from "@/components/molecules/DifficultyIcon";
 import { useStoredTheme } from "@/lib/theme";
-import { Levels } from "@/lib/db/schema";
+import { Difficulty } from "@/lib/db/schema";
+import { useGetChallengesByDifficulty } from "@/lib/db/hooks/challenges/useGetChallengesByDifficulties";
 
 const CHALLENGE_OPTIONS = {
   Easy: "Plenty of clues and straightforward logic",
   Medium: "Fewer clues and more challenging patterns",
   Hard: "Limited clues and advanced solving techniques",
   Extreme: "Very few clues and complex logical deductions",
-} satisfies Record<Levels, string>;
+} satisfies Record<Difficulty, string>;
 
 interface NewGameBottomsheetProps {
   isPresented: boolean;
@@ -23,11 +24,21 @@ export default function NewGameBottomsheet({
 }: NewGameBottomsheetProps) {
   const router = useRouter();
   const { colors } = useStoredTheme();
+  const {
+    data: challenges,
+    status: challengesStatus,
+    error: challengesError,
+  } = useGetChallengesByDifficulty({ isNew: true });
 
-  const handleCreateChallengeByLevel = (level: Levels) => {
+  const handleCreateChallengeByDifficulty = (difficulty: Difficulty) => {
+    if (!challenges) return;
+
     setIsPresented(false);
-    const id = 1; // TODO
-    router.push(`/challenge/${id}`);
+    challenges.forEach((e) => {
+      if (e.difficulty === difficulty) {
+        router.push(`/challenge/${e.id}`);
+      }
+    });
   };
 
   return (
@@ -37,11 +48,14 @@ export default function NewGameBottomsheet({
       snapPoints={["half", "full"]}
       containerColor={colors.card}
     >
-      {(Object.keys(CHALLENGE_OPTIONS) as Levels[]).map((key) => (
+      {(Object.keys(CHALLENGE_OPTIONS) as Difficulty[]).map((key) => (
         <RNHostView key={key} matchContents={{ vertical: true }}>
           <Pressable
             style={styles.row}
-            onPress={() => handleCreateChallengeByLevel(key)}
+            disabled={
+              challengesStatus === "pending" || !!challengesError || !challenges
+            }
+            onPress={() => handleCreateChallengeByDifficulty(key)}
           >
             <View style={styles.col}>
               <Text style={[styles.rowTitle, { color: colors.text }]}>
@@ -58,7 +72,7 @@ export default function NewGameBottomsheet({
                 {CHALLENGE_OPTIONS[key]}
               </Text>
             </View>
-            <LevelIcon level={key} />
+            <DifficultyIcon difficulty={key} />
           </Pressable>
         </RNHostView>
       ))}
