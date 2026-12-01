@@ -1,9 +1,10 @@
+import LoadingScreen from "@/components/atoms/LoadingScreen";
 import SudokuControls from "@/components/molecules/sudoku/SudokuControls";
 import SudokuField from "@/components/molecules/sudoku/SudokuField";
 import SudokuNumbers from "@/components/molecules/sudoku/SudokuNumbers";
+import { useGetChallengeById } from "@/lib/db/hooks/challenges/useGetChallengeById";
 import { FieldCoordinates, FieldNumbers } from "@/lib/types";
-import { getInitialNumbers } from "@/lib/utils/sudoku";
-import { useLocalSearchParams } from "expo-router";
+import { Redirect, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 
@@ -11,10 +12,19 @@ const noActiveField: FieldCoordinates = { box: null, tile: null };
 
 export default function ChallengeScreen() {
   const { id } = useLocalSearchParams();
+
   const [activeField, setActiveField] =
     useState<FieldCoordinates>(noActiveField);
   const [userNumbers, setUserNumbers] = useState<FieldNumbers>(new Map());
-  const initialNumbers = getInitialNumbers(Number(id));
+
+  const {
+    data: challenge,
+    status: challengeStatus,
+    error: challengeError,
+  } = useGetChallengeById(Number(id));
+
+  if (challengeStatus === "pending") return <LoadingScreen />;
+  if (challengeError || !challenge.clues || !id) return <Redirect href="/" />;
 
   const onFieldClick = (coordinates: FieldCoordinates) => {
     setActiveField(coordinates);

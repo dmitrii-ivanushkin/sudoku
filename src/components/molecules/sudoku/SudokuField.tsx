@@ -13,7 +13,7 @@ enum NumberType {
 }
 
 interface SudokuFieldProps {
-  initialNumbers: FieldNumbers;
+  initialNumbers: string;
   userNumbers: FieldNumbers;
   activeField: FieldCoordinates;
   onFieldClick: (coordinates: FieldCoordinates) => void;

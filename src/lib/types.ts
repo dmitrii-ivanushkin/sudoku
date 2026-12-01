@@ -1,5 +1,9 @@
 export type ThemeOption = "system" | "light" | "dark";
 
-export type FieldCoordinates = { box: number | null; tile: number | null };
+export enum NumbersShape {
+  BLOCKS,
+  ROWS,
+  COLS,
+}
 
-export type FieldNumbers = Map<string, number>;
+export type NumbersArray = number[][];

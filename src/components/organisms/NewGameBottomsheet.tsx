@@ -34,6 +34,7 @@ export default function NewGameBottomsheet({
     if (!challenges) return;
 
     setIsPresented(false);
+
     challenges.forEach((e) => {
       if (e.difficulty === difficulty) {
         router.push(`/challenge/${e.id}`);

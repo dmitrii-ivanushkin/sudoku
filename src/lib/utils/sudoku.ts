@@ -1,9 +1,9 @@
-import { FieldNumbers } from "../types";
+import { NumbersArray, NumbersShape } from "../types";
 
 export const getMissingNumbers = (
   value: number,
-  initialNumbers: FieldNumbers,
-  userNumbers: FieldNumbers,
+  initialNumbers: NumbersArray,
+  userNumbers: NumbersArray,
 ): number => {
   const valuesMap = new Map([
     [1, 0],
@@ -41,23 +41,66 @@ export const getMissingNumbers = (
   return 9;
 };
 
-export const getInitialNumbers = (id: number): FieldNumbers => {
-  // TODO
-  const example = new Map([
-    ["1-2", 1],
-    ["2-2", 2],
-    ["3-3", 3],
-    ["4-4", 4],
-    ["5-5", 5],
-    ["6-6", 6],
-    ["7-7", 7],
-    ["8-8", 9],
-    ["9-9", 8],
-  ]);
+export const useInitialNumbersArray = (
+  initialNumbers: string,
+  shape: NumbersShape,
+): NumbersArray => {
+  const DArray = initialNumbers.split("").map((n) => Number(n));
+  let DDArray = new Array(9);
 
-  if (id % 2 === 0) {
-    return example;
+  switch (shape) {
+    case NumbersShape.BLOCKS:
+      // TODO
+
+      return DDArray;
+    case NumbersShape.ROWS:
+      for (let i = 0; i < DArray.length; i++) {
+        if (i < 9) {
+          DDArray[0].push(DArray[i]);
+        } else if (i < 18) {
+          DDArray[1].push(DDArray[i]);
+        } else if (i < 27) {
+          DDArray[2].push(DDArray[i]);
+        } else if (i < 36) {
+          DDArray[3].push(DDArray[i]);
+        } else if (i < 45) {
+          DDArray[4].push(DDArray[i]);
+        } else if (i < 54) {
+          DDArray[5].push(DDArray[i]);
+        } else if (i < 63) {
+          DDArray[6].push(DDArray[i]);
+        } else if (i < 72) {
+          DDArray[7].push(DDArray[i]);
+        } else if (i < 81) {
+          DDArray[8].push(DDArray[i]);
+        }
+      }
+
+      return DDArray;
+    case NumbersShape.COLS:
+      // TODO
+      // for (let i = 0; i < DArray.length; i++) {
+      //   if (i === 0 || i % 9 === 0) {
+      //     DDArray[0].push(DArray[i]);
+      //   } else if (i === 1 || i % 10 === 0) {
+      //     DDArray[1].push(DDArray[i]);
+      //   } else if (i === 2 || i % 11 === 0) {
+      //     DDArray[2].push(DDArray[i]);
+      //   } else if (i < 36) {
+      //     DDArray[3].push(DDArray[i]);
+      //   } else if (i < 45) {
+      //     DDArray[4].push(DDArray[i]);
+      //   } else if (i < 54) {
+      //     DDArray[5].push(DDArray[i]);
+      //   } else if (i < 63) {
+      //     DDArray[6].push(DDArray[i]);
+      //   } else if (i < 72) {
+      //     DDArray[7].push(DDArray[i]);
+      //   } else if (i < 81) {
+      //     DDArray[8].push(DDArray[i]);
+      //   }
+      // }
+
+      return DDArray;
   }
-
-  return example;
 };
