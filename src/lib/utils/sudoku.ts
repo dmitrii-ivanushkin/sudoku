@@ -17,15 +17,15 @@ export const getMissingNumbers = (
     [9, 0],
   ]);
 
-  initialNumbers.forEach((element) => {
-    if (element[1] === value) {
+  initialNumbers.flat(2).forEach((element) => {
+    if (element === value) {
       const curCnt = valuesMap.get(value) ?? 0;
       valuesMap.set(value, curCnt + 1);
     }
   });
 
-  Array.from(userNumbers.entries()).forEach((element) => {
-    if (element[1] === value) {
+  userNumbers.flat(2).forEach((element) => {
+    if (element === value) {
       const curCnt = valuesMap.get(value) ?? 0;
       valuesMap.set(value, curCnt + 1);
     }
@@ -41,70 +41,70 @@ export const getMissingNumbers = (
   return 9;
 };
 
-export const useInitialNumbersArray = (
-  initialNumbers: string,
+export const useNumbersArray = (
+  numbers: string,
   shape: NumbersShape,
 ): NumbersArray => {
-  const DArray = initialNumbers.split("").map((n) => Number(n));
-  let DDArray = new Array(9);
+  const DArray = numbers.split("").map((n) => (n === "0" ? null : Number(n)));
+  let DDArray = new Array(9).fill([]);
 
   switch (shape) {
     case NumbersShape.BLOCKS:
       for (let i = 0; i < DArray.length; i++) {
         if (i < 3) {
-          DDArray[0].push(DArray[i]);
+          DDArray[0] = [...DDArray[0], DArray[i]];
         } else if (i < 6) {
-          DDArray[1].push(DArray[i]);
+          DDArray[1] = [...DDArray[1], DArray[i]];
         } else if (i < 9) {
-          DDArray[2].push(DArray[i]);
+          DDArray[2] = [...DDArray[2], DArray[i]];
         } else if (i < 12) {
-          DDArray[0].push(DArray[i]);
+          DDArray[0] = [...DDArray[0], DArray[i]];
         } else if (i < 15) {
-          DDArray[1].push(DArray[i]);
+          DDArray[1] = [...DDArray[1], DArray[i]];
         } else if (i < 18) {
-          DDArray[2].push(DArray[i]);
+          DDArray[2] = [...DDArray[2], DArray[i]];
         } else if (i < 21) {
-          DDArray[0].push(DArray[i]);
+          DDArray[0] = [...DDArray[0], DArray[i]];
         } else if (i < 24) {
-          DDArray[1].push(DArray[i]);
+          DDArray[1] = [...DDArray[1], DArray[i]];
         } else if (i < 27) {
-          DDArray[2].push(DArray[i]); // END 3 blocks
+          DDArray[2] = [...DDArray[2], DArray[i]]; // END 3 blocks
         } else if (i < 30) {
-          DDArray[3].push(DArray[i]);
+          DDArray[3] = [...DDArray[3], DArray[i]];
         } else if (i < 33) {
-          DDArray[4].push(DArray[i]);
+          DDArray[4] = [...DDArray[4], DArray[i]];
         } else if (i < 36) {
-          DDArray[5].push(DArray[i]);
+          DDArray[5] = [...DDArray[5], DArray[i]];
         } else if (i < 39) {
-          DDArray[3].push(DArray[i]);
+          DDArray[3] = [...DDArray[3], DArray[i]];
         } else if (i < 42) {
-          DDArray[4].push(DArray[i]);
+          DDArray[4] = [...DDArray[4], DArray[i]];
         } else if (i < 45) {
-          DDArray[5].push(DArray[i]);
+          DDArray[5] = [...DDArray[5], DArray[i]];
         } else if (i < 48) {
-          DDArray[3].push(DArray[i]);
+          DDArray[3] = [...DDArray[3], DArray[i]];
         } else if (i < 51) {
-          DDArray[4].push(DArray[i]);
+          DDArray[4] = [...DDArray[4], DArray[i]];
         } else if (i < 54) {
-          DDArray[5].push(DArray[i]); // END 3 blocks
+          DDArray[5] = [...DDArray[5], DArray[i]]; // END 3 blocks
         } else if (i < 57) {
-          DDArray[6].push(DArray[i]);
+          DDArray[6] = [...DDArray[6], DArray[i]];
         } else if (i < 60) {
-          DDArray[7].push(DArray[i]);
+          DDArray[7] = [...DDArray[7], DArray[i]];
         } else if (i < 63) {
-          DDArray[8].push(DArray[i]);
+          DDArray[8] = [...DDArray[8], DArray[i]];
         } else if (i < 66) {
-          DDArray[6].push(DArray[i]);
+          DDArray[6] = [...DDArray[6], DArray[i]];
         } else if (i < 69) {
-          DDArray[7].push(DArray[i]);
+          DDArray[7] = [...DDArray[7], DArray[i]];
         } else if (i < 72) {
-          DDArray[8].push(DArray[i]);
+          DDArray[8] = [...DDArray[8], DArray[i]];
         } else if (i < 75) {
-          DDArray[6].push(DArray[i]);
+          DDArray[6] = [...DDArray[6], DArray[i]];
         } else if (i < 78) {
-          DDArray[7].push(DArray[i]);
+          DDArray[7] = [...DDArray[7], DArray[i]];
         } else if (i < 81) {
-          DDArray[8].push(DArray[i]); // END 3 blocks
+          DDArray[8] = [...DDArray[8], DArray[i]]; // END 3 blocks
         }
       }
 
@@ -112,23 +112,23 @@ export const useInitialNumbersArray = (
     case NumbersShape.ROWS:
       for (let i = 0; i < DArray.length; i++) {
         if (i < 9) {
-          DDArray[0].push(DArray[i]);
+          DDArray[0] = [...DDArray[0], DArray[i]];
         } else if (i < 18) {
-          DDArray[1].push(DArray[i]);
+          DDArray[1] = [...DDArray[1], DArray[i]];
         } else if (i < 27) {
-          DDArray[2].push(DArray[i]);
+          DDArray[2] = [...DDArray[2], DArray[i]];
         } else if (i < 36) {
-          DDArray[3].push(DArray[i]);
+          DDArray[3] = [...DDArray[3], DArray[i]];
         } else if (i < 45) {
-          DDArray[4].push(DArray[i]);
+          DDArray[4] = [...DDArray[4], DArray[i]];
         } else if (i < 54) {
-          DDArray[5].push(DArray[i]);
+          DDArray[5] = [...DDArray[5], DArray[i]];
         } else if (i < 63) {
-          DDArray[6].push(DArray[i]);
+          DDArray[6] = [...DDArray[6], DArray[i]];
         } else if (i < 72) {
-          DDArray[7].push(DArray[i]);
+          DDArray[7] = [...DDArray[7], DArray[i]];
         } else if (i < 81) {
-          DDArray[8].push(DArray[i]);
+          DDArray[8] = [...DDArray[8], DArray[i]];
         }
       }
 
@@ -137,23 +137,23 @@ export const useInitialNumbersArray = (
       // TODO
       // for (let i = 0; i < DArray.length; i++) {
       //   if (i === 0 || i % 9 === 0) {
-      //     DDArray[0].push(DArray[i]);
+      //     DDArray[0] = [...DDArray[x], DArray[i]];
       //   } else if (i === 1 || i % 10 === 0) {
-      //     DDArray[1].push(DDArray[i]);
+      //     DDArray[1] = [...DDArray[x], [DDArray[i]]];
       //   } else if (i === 2 || i % 11 === 0) {
-      //     DDArray[2].push(DDArray[i]);
+      //     DDArray[2] = [...DDArray[x], [DDArray[i]]];
       //   } else if (i < 36) {
-      //     DDArray[3].push(DDArray[i]);
+      //     DDArray[3] = [...DDArray[x], [DDArray[i]]];
       //   } else if (i < 45) {
-      //     DDArray[4].push(DDArray[i]);
+      //     DDArray[4] = [...DDArray[x], [DDArray[i]]];
       //   } else if (i < 54) {
-      //     DDArray[5].push(DDArray[i]);
+      //     DDArray[5] = [...DDArray[x], [DDArray[i]]];
       //   } else if (i < 63) {
-      //     DDArray[6].push(DDArray[i]);
+      //     DDArray[6] = [...DDArray[x], [DDArray[i]]];
       //   } else if (i < 72) {
-      //     DDArray[7].push(DDArray[i]);
+      //     DDArray[7] = [...DDArray[x], [DDArray[i]]];
       //   } else if (i < 81) {
-      //     DDArray[8].push(DDArray[i]);
+      //     DDArray[8] = [...DDArray[x], [DDArray[i]]];
       //   }
       // }
 

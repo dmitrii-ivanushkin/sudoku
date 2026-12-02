@@ -3,19 +3,24 @@ import SudokuControls from "@/components/molecules/sudoku/SudokuControls";
 import SudokuField from "@/components/molecules/sudoku/SudokuField";
 import SudokuNumbers from "@/components/molecules/sudoku/SudokuNumbers";
 import { useGetChallengeById } from "@/lib/db/hooks/challenges/useGetChallengeById";
-import { FieldCoordinates, FieldNumbers } from "@/lib/types";
+import { BlockCoordinate, NumbersArray, NumbersShape } from "@/lib/types";
+import { useNumbersArray } from "@/lib/utils/sudoku";
 import { Redirect, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 
-const noActiveField: FieldCoordinates = { box: null, tile: null };
+const noActiveField: BlockCoordinate = { block: null, field: null };
+const noUserNumbers =
+  "000000000000000000000000000000000000000000000000000000000000000000000000000000000";
 
 export default function ChallengeScreen() {
   const { id } = useLocalSearchParams();
 
   const [activeField, setActiveField] =
-    useState<FieldCoordinates>(noActiveField);
-  const [userNumbers, setUserNumbers] = useState<FieldNumbers>(new Map());
+    useState<BlockCoordinate>(noActiveField);
+  const [userNumbers, setUserNumbers] = useState<NumbersArray>(
+    useNumbersArray(noUserNumbers, NumbersShape.BLOCKS),
+  );
 
   const {
     data: challenge,
@@ -23,20 +28,29 @@ export default function ChallengeScreen() {
     error: challengeError,
   } = useGetChallengeById(Number(id));
 
+  const initialNumbers = useNumbersArray(
+    challenge?.clues || "",
+    NumbersShape.BLOCKS,
+  );
+
   if (challengeStatus === "pending") return <LoadingScreen />;
   if (challengeError || !challenge.clues || !id) return <Redirect href="/" />;
 
-  const onFieldClick = (coordinates: FieldCoordinates) => {
-    setActiveField(coordinates);
+  const onFieldClick = (coordinate: BlockCoordinate) => {
+    setActiveField(coordinate);
   };
 
   const onNumberClick = (value: number) => {
-    if (!activeField.box || !activeField.tile) return;
+    if (activeField.block === null || activeField.field === null) return;
 
-    const clonedMap = new Map(userNumbers);
-    clonedMap.set(`${activeField.box}-${activeField.tile}`, value);
+    console.log(activeField, value);
 
-    setUserNumbers(clonedMap);
+    const clonedUserNumbers = [...userNumbers];
+    clonedUserNumbers[activeField.block][activeField.field] = value;
+
+    console.log(clonedUserNumbers);
+
+    setUserNumbers(clonedUserNumbers);
   };
 
   return (

@@ -6,4 +6,11 @@ export enum NumbersShape {
   COLS,
 }
 
+export enum NumberType {
+  INITIAL,
+  USER,
+}
+
+export type BlockCoordinate = { block: number | null; field: number | null };
+
 export type NumbersArray = number[][];

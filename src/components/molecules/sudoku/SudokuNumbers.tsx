@@ -1,6 +1,6 @@
 import Card from "@/components/atoms/Card";
 import { useStoredTheme } from "@/lib/theme";
-import { FieldNumbers } from "@/lib/types";
+import { NumbersArray } from "@/lib/types";
 import { getMissingNumbers } from "@/lib/utils/sudoku";
 import { Dimensions, Pressable, StyleSheet, Text, View } from "react-native";
 
@@ -8,8 +8,8 @@ const windowMargin = 12;
 const containerWidth = Dimensions.get("window").width - windowMargin * 2;
 
 interface SudokuNumbersProps {
-  initialNumbers: FieldNumbers;
-  userNumbers: FieldNumbers;
+  initialNumbers: NumbersArray;
+  userNumbers: NumbersArray;
   onNumberClick: (value: number) => void;
 }
 
